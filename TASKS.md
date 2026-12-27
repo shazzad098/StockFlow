@@ -6,7 +6,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 
 ## Week 1 • Foundation
 
-- [ ] **SF-01 · P0 · Foundation**  
+- [x] **SF-01 · P0 · Foundation**  
   Depends on no prior task. Document scope, four roles, second driver, OSA-018 and BDT 983 fixtures. Record design decisions and ERD.
 
 - [ ] **SF-02 · P0 · Initialize backend**  
@@ -208,3 +208,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | Revision | Task and test | Environment | Expected | Observed | Result | Evidence path |
 |---|---|---|---|---|---|---|
 | Pending | SF-19 / T04 | PostgreSQL test profile | One committed sale per race | Not run | Pending | To be recorded |
+| 6d29d70 | SF-01 / node docs/check-foundation.mjs | Windows / Node 26 | Independent fixtures, ERD and four roles | Reviewed scope and ERD, verified 98300 / 38300 / 22000 cents | Pass | docs/foundation.md |
