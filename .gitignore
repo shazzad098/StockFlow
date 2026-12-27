@@ -16,3 +16,7 @@ media/
 playwright-report/
 test-results/
 *.tsbuildinfo
+
+# Keep Markdown documents local
+*.[mM][dD]
+*.markdown
