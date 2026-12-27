@@ -17,6 +17,8 @@ export function Pos({manage,actorId}:{manage:boolean;actorId:number}){
   const [cart,setCart]=useState<Row[]>([])
   const [undo,removed]=useState<Row>()
   const [customer,choose]=useState('')
+  const [address,destination]=useState('')
+  const [fee,charge]=useState('0.00')
   const [discount,setDiscount]=useState('0.00')
   const [tier,setTier]=useState('RETAIL')
   const [method,select]=useState('CASH')
@@ -60,7 +62,14 @@ export function Pos({manage,actorId}:{manage:boolean;actorId:number}){
     if(!cart.length||waiting)return
     busy(true);report('')
     try{
-      const body:Cart={items:cart.map(row=>({variantId:row.variantId,quantity:row.quantity,lineDiscount:decimal(row.lineDiscount)})),
+      let deliveryQuoteId:number|undefined
+      if(address){
+        const input=manage?{addressId:Number(address),method:'MANUAL',manualFee:decimal(fee)}:
+          {addressId:Number(address),method:'APPROVED'}
+        const quote=await api<{quoteId:number}>('/deliveries/quote','POST',input)
+        deliveryQuoteId=quote.quoteId
+      }
+      const body:Cart={deliveryQuoteId,items:cart.map(row=>({variantId:row.variantId,quantity:row.quantity,lineDiscount:decimal(row.lineDiscount)})),
         tier,customerId:Number(customer)||undefined,method,providerRef:method==='CASH'?undefined:reference,
         paid:paid?decimal(paid):undefined,invoiceDiscount:decimal(discount)}
       const data=await api<Preview>('/sales/preview','POST',body)
@@ -123,10 +132,17 @@ export function Pos({manage,actorId}:{manage:boolean;actorId:number}){
       <fieldset disabled={waiting} className={'panel min-w-0 space-y-4 md:col-span-5 '+(!mobile?'hidden md:block':'')}>
         <Button variant="outline" className="md:hidden" onClick={()=>payment(false)}>Back to cart</Button>
         <h2>Payment</h2>
-        <label>Buyer<select value={customer} onChange={e=>{choose(e.target.value);setTier('RETAIL')}}>
+        <label>Buyer<select value={customer} onChange={e=>{choose(e.target.value);destination('');charge('0.00');setTier('RETAIL')}}>
           <option value="">Walk-in</option>{customers.data?.items.filter(c=>c.active).map(c=><option value={c.id} key={c.id}>{c.name}</option>)}
         </select></label>
         {customers.error&&<p role="alert">{customers.error}</p>}
+        {customer&&<label>Delivery address<select value={address} onChange={e=>destination(e.target.value)}>
+          <option value="">Counter pickup</option>
+          {customers.data?.items.find(c=>c.id===Number(customer))?.addresses.map(a=>
+            <option value={a.id} key={a.id}>{a.address}, {a.area} {a.latitude==null?'· Manual dispatch':''}</option>)}
+        </select></label>}
+        {address&&(manage?<label>Manual fee to approve<input inputMode="decimal" value={fee} onChange={e=>charge(e.target.value)}/></label>:
+          <p className="text-sm">Review uses the latest manager-approved fee for this destination.</p>)}
         <label>Price tier<select value={tier} onChange={e=>setTier(e.target.value)}>
           <option>RETAIL</option>{(manage||customers.data?.items.find(c=>c.id===Number(customer))?.type==='WHOLESALE')&&<option>WHOLESALE</option>}
         </select></label>
@@ -134,7 +150,7 @@ export function Pos({manage,actorId}:{manage:boolean;actorId:number}){
         <label>Method<select value={method} onChange={e=>select(e.target.value)}>{['CASH','BANK','BKASH','NAGAD'].map(m=><option key={m}>{m}</option>)}</select></label>
         {method!=='CASH'&&<label>Payment reference<input value={reference} onChange={e=>setRef(e.target.value)}/></label>}
         <label>Amount received<input inputMode="decimal" value={paid} placeholder="Full amount" onChange={e=>pay(e.target.value)}/></label>
-        <Button className="w-full" disabled={!cart.length||cart.some(v=>v.quantity<1)||method!=='CASH'&&!reference.trim()} onClick={calculate}>Review sale</Button>
+        <Button className="w-full" disabled={!cart.length||cart.some(v=>v.quantity<1)||method!=='CASH'&&!reference.trim()} onClick={calculate}>{address&&manage?'Approve fee and review':'Review sale'}</Button>
       </fieldset>
     </div>
     <dialog ref={dialog} aria-labelledby="review" onClose={()=>review(undefined)}
