@@ -14,9 +14,11 @@ import {Purchases} from './features/purchasing/Purchases'
 import {Inventory} from './features/purchasing/Inventory'
 import {Pos} from './features/sales/Pos'
 import {InvoicePreview,Sales} from './features/sales/Sales'
+import {Payments} from './features/finance/Payments'
 import './styles.css'
 
 const routes=[
+  {path:'/payments',name:'Payments',cap:'sales',icon:<ShoppingCart/>},
   {path:'/sales',name:'Sales',cap:'sales',icon:<ShoppingCart/>},
   {path:'/inventory',name:'Inventory',cap:'inventory',icon:<Box/>},
   {path:'/purchases',name:'Purchase orders',cap:'purchases',icon:<Truck/>},
@@ -92,6 +94,7 @@ function App(){
     route.cap==='inventory'?<Inventory/>:
     route.cap==='purchases'?<Purchases/>:
     route.cap==='pos'?<Pos actorId={user.id} manage={user.capabilities.includes('purchases')}/>:
+    route.path==='/payments'?<Payments manage={user.capabilities.includes('purchases')}/>:
     route.cap==='sales'?(location.pathname==='/sales'?<Sales/>:<InvoicePreview id={location.pathname.slice(7)}/>):
     route.cap==='products'?<Products manage={user.capabilities.includes('purchases')}/>:
     route.cap==='profile'?<Profile user={user} change={setUser} logout={end}/>:
