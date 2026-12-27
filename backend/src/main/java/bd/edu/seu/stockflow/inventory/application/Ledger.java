@@ -38,7 +38,7 @@ public class Ledger {
         for(var key:keys){
             var row=em.createQuery("select b from Balance b where b.warehouseId=:w and b.variantId=:v",Balance.class)
                     .setParameter("w",key.warehouseId()).setParameter("v",key.variantId())
-                    .setLockMode(LockModeType.PESSIMISTIC_WRITE).getResultStream().findFirst().orElseThrow(Rejection::missing);
+                    .setLockMode(LockModeType.PESSIMISTIC_WRITE).getResultList().stream().findFirst().orElseThrow(Rejection::missing);
             balances.put(key,new Locked(key,row.id(),row.available(),row.cost()));
         }
         return Map.copyOf(balances);

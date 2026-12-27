@@ -1,0 +1,45 @@
+import {test,expect} from '@playwright/test'
+const password=process.env.STOCKFLOW_E2E_PASSWORD
+test('order approval, partial receipts and ledger history',async({page})=>{
+  test.skip(!password,'Dedicated demo database required')
+  test.setTimeout(90000)
+  const key='R'+Date.now()
+  await page.goto('/purchases')
+  await page.getByLabel('Login ID').fill('lead')
+  await page.getByLabel('Password',{exact:true}).fill(password!)
+  await page.getByRole('button',{name:'Sign in'}).click()
+  await expect(page).toHaveURL('/purchases')
+  async function post(path:string,data:unknown){
+    const token=await (await page.request.get('/api/v1/csrf')).json()
+    const result=await page.request.post('/api/v1/'+path,{data,headers:{'X-CSRF-TOKEN':token.token}})
+    expect(result.ok()).toBe(true)
+    return result.json()
+  }
+  const cat=await post('categories',{name:key})
+  await post('products',{name:key,categoryId:cat.id,variants:[
+    {sku:key,label:'18 W',unit:'pc',purchaseCost:'160.00',retailPrice:'230.00',wholesalePrice:'200.00'}]})
+  await post('suppliers',{company:key,phone:'TEST',contact:'Fixture',leadDays:2})
+  await page.reload()
+  page.on('dialog',d=>d.accept())
+  await page.getByText('New purchase order',{exact:true}).click()
+  await page.getByLabel('Supplier',{exact:true}).selectOption({label:key})
+  await page.getByLabel('Invoice reference').fill(key)
+  await page.getByText('Add '+key).click()
+  await page.getByLabel('Order quantity').fill('10')
+  await page.getByText('Save draft').click()
+  const order=page.locator('article').filter({hasText:key})
+  await order.getByText('Approve order').click()
+  await expect(order).toContainText('Outstanding BDT 0.00')
+  for(const n of [6,4]){
+    await order.getByLabel('Receive now').fill(String(n))
+    await order.getByRole('button',{name:'Post receipt'}).click()
+    await expect(order).toContainText(n===6?'Remaining 4':'Remaining 0')
+  }
+  await expect(order).toContainText('Outstanding BDT 1,600.00')
+  await page.goto('/inventory')
+  const balance=page.locator('article').filter({hasText:key})
+  await expect(balance).toContainText('10 on hand')
+  await balance.getByText('Movements').click()
+  await expect(balance).toContainText('+6 · Balance 6')
+  await expect(balance).toContainText('+4 · Balance 10')
+})

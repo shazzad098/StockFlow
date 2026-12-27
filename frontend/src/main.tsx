@@ -10,9 +10,13 @@ import {Profile} from './features/identity/Profile'
 import {landing,type Staff} from './features/identity/model'
 import {Products} from './features/catalog/Products'
 import {Directory} from './features/partners/Directory'
+import {Purchases} from './features/purchasing/Purchases'
+import {Inventory} from './features/purchasing/Inventory'
 import './styles.css'
 
 const routes=[
+  {path:'/inventory',name:'Inventory',cap:'inventory',icon:<Box/>},
+  {path:'/purchases',name:'Purchase orders',cap:'purchases',icon:<Truck/>},
   {path:'/customers',name:'Customers',cap:'customers',icon:<UsersRound/>},
   {path:'/suppliers',name:'Suppliers',cap:'suppliers',icon:<Truck/>},
   {path:'/products',name:'Products',cap:'products',icon:<Box/>},
@@ -81,6 +85,8 @@ function App(){
   </div>}>
     {failed&&<p role="alert">Could not sign out. Check your connection and retry.</p>}
         {['customers','suppliers'].includes(route.cap)?<Directory supplier={route.cap==='suppliers'} manage={user.capabilities.includes('purchases')}/>:
+    route.cap==='inventory'?<Inventory/>:
+    route.cap==='purchases'?<Purchases/>:
     route.cap==='products'?<Products manage={user.capabilities.includes('purchases')}/>:
     route.cap==='profile'?<Profile user={user} change={setUser} logout={end}/>:
       route.cap==='users'?<Accounts/>:
