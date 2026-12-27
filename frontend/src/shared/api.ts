@@ -37,7 +37,7 @@ export async function api<T>(path:string,method='GET',body?:unknown,key?:string,
     throw new ApiFailure({...problem,status:result.status})
   }
   if(path.startsWith('/sessions') && method!=='GET') forgetToken()
-  return result.status===204?undefined:result.json()
+  return result.status===204 ? undefined as T : result.json()
 }
 
 export function bdt(value:string){
