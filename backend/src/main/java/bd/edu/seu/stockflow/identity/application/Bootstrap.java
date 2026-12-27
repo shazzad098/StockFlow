@@ -11,7 +11,8 @@ import org.springframework.core.env.Environment;
 @Profile({"local","demo"})
 class Bootstrap {
     @Bean
-    ApplicationRunner provision(StaffRepository users, StaffService staff, Environment env) {
+    ApplicationRunner provision(StaffRepository users, StaffService staff, Environment env,
+            org.springframework.beans.factory.ObjectProvider<bd.edu.seu.stockflow.platform.demo.Classroom> classroom) {
         return args -> {
             String secret=env.getProperty("STOCKFLOW_BOOTSTRAP_PASSWORD");
             if (secret==null || users.count()!=0) return;
@@ -21,7 +22,9 @@ class Bootstrap {
                     var role=login.equals("lead")?Role.MANAGER:login.startsWith("till")?Role.CASHIER:Role.DRIVER;
                     staff.create(owner.id(),new StaffService.NewUser(login,login,Set.of(role),secret));
                 }
+                classroom.ifAvailable(seed->seed.seed(owner.id()));
             }
         };
     }
 }
+

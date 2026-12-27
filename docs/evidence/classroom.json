@@ -1,0 +1,23 @@
+{
+  "invoice": {
+    "id": 1,
+    "invoiceId": 1,
+    "invoiceNumber": "SF-000001",
+    "subtotal": "920.00",
+    "discount": "60.00",
+    "vat": "43.00",
+    "deliveryFee": "80.00",
+    "total": "983.00",
+    "paid": "600.00",
+    "due": "383.00",
+    "deliveryId": 1,
+    "pdfStatus": "PENDING",
+    "balances": {
+      "3": 6
+    }
+  },
+  "replayed": true,
+  "otherDriverStatus": 404,
+  "stockAfterFailure": 6,
+  "invoiceCount": 1
+}

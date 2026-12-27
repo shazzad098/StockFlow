@@ -2,6 +2,22 @@
 
 A staff application for a single retail shop. See the [scope and fixture guide](docs/foundation.md), [product requirements](StockFlow-PRD.md) and [verified backlog](TASKS.md). A checked task has a revision and evidence at the bottom of the backlog.
 
+## Run the classroom demo
+
+[Submission report](docs/submission.md) · [Walkthrough video](docs/StockFlow.webm) · [API snapshot](docs/openapi.json) · [Release checks](docs/release.md) · [Benchmark](docs/performance.md)
+
+The Windows launcher requires PowerShell 7.4+, JDK 21 and PostgreSQL 17 binaries. The original workspace already includes local tools. The submission zip includes StockFlow.jar and source. It omits third-party runtimes and private work folders. On another computer set JAVA_HOME to the JDK and STOCKFLOW_TEST_PG_BIN to the PostgreSQL bin directory, or install the Windows PostgreSQL binaries with the npm command under PostgreSQL below. Extract to a short local path with space for a new disposable database.
+
+From the project root in PowerShell, run the following.
+
+```powershell
+.\infra\classroom.ps1
+```
+
+Choose a temporary password with at least eight characters. When startup finishes, open [StockFlow](http://127.0.0.1:8080) in Chrome. Sign in as **lead** with the chosen password. The other demo users are **owner**, **till-a**, **till-b**, **rider-a** and **rider-b**. See the [viva steps](docs/submission.md#viva-guide) for the BDT 983 sale. In the launch window press Enter to stop the app and database after completing all writes.
+
+The launcher uses loopback ports 8080 and 57577. It creates a new folder under .tools for every run and retains the old data for inspection. Avoid real customer information. The ordinary demo profile provisions accounts only. Adding the classroom profile on first startup adds the sample SKU balances, buyer, supplier and illustrative 5% VAT. Build from source by running npm ci and npm run build in frontend before Maven package in backend. The launcher selects StockFlow.jar at the project root when present, then falls back to the backend build.
+
 ## Backend
 
 Use a JDK 21 installation and set JAVA_HOME to its directory. On this Windows workspace, if the local tools are present, the following works from the project root.
@@ -105,7 +121,7 @@ A role change or suspension invalidates outstanding session tickets on their nex
 
 ## Navigation checks
 
-Set STOCKFLOW_E2E_PASSWORD in the test terminal only to exercise all role checks against a dedicated demo server. Use `npm run test:browser` in frontend. Without that value the four responsive checks run with a simulated session and the five server-backed checks are reported as skipped. No credentials are saved by the browser suite.
+Set STOCKFLOW_E2E_PASSWORD in the test terminal only to exercise all role checks against a dedicated demo server. Use `npm run test:browser` in frontend. Without that value the four responsive checks run with a simulated session and the server-backed checks are reported as skipped. No credentials are saved by the browser suite.
 
 ## Automated checks
 
@@ -148,3 +164,4 @@ See [checkout API examples](docs/checkout.md) for preview, confirmation, replay 
 
 For an authenticated manager or administrator, run `Invoke-StockFlowApi GET 'dashboard?from=2026-12-01&to=2026-12-31'` with the session helper. The default is today in Asia/Dhaka. The range is inclusive. Monthly sales cover the calendar month of the end date. Net product sales exclude tax and delivery. Purchases use posted receipt value and date. Receivables and payables use all open documents, independently of the period. Stock counts distinguish zero from positive low stock. Each request uses a repeatable-read transaction.
 See [location examples](docs/dispatch.md) for manual pins and map privacy.
+
