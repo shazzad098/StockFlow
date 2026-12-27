@@ -71,3 +71,7 @@ Invoke-StockFlowApi GET "sales/$($sale.id)"
 ```
 
 For a supplier use direction OUT and purchaseId on each allocation. Amounts must sum to the payment. All documents must have the same trading partner. Staff manually verify any non-cash reference. No money is transferred by this application.
+
+## Durability check
+
+Run `./mvnw verify -Dit.test=DurabilityIT` from backend. This test starts its own test cluster through the same fixture as the other database tests. It posts a sale, captures the invoice snapshot, movement and allocation, retires pooled connections and restarts the same database server with persistent data. It checks the postmaster start time changes, validates Flyway checksums, compares the stored evidence, reconciles the ledger and replays the original request. No server name, data path or port is accepted from a caller for the restart.

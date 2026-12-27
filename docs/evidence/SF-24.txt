@@ -1,0 +1,8 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.221 s -- in bd.edu.seu.stockflow.ClockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.169 s -- in bd.edu.seu.stockflow.PricingTest
+2026-12-27T23:30:31.829+06:00  INFO 6148 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:51430/stockflow_test (PostgreSQL 17.12)
+2026-12-27T23:30:32.788+06:00  INFO 6148 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v005 (execution time 00:00.517s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 41.37 s -- in bd.edu.seu.stockflow.DurabilityIT
+[INFO] BUILD SUCCESS
+[INFO] Total time:  56.591 s
+Restart verified: 2026-12-27 23:30:24.731968+06 -> 2026-12-27 23:30:47.343016+06; invoice=SF-000001 paid=460.00 movement=-2 stock=8 replay=true

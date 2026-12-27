@@ -85,7 +85,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-23 · P0 · Dashboard**  
   Depends on SF-16, SF-20, SF-22. Reconcile purchases, balances, counts, net sales and low stock. Debt collection must not change revenue.
 
-- [ ] **SF-24 · P0 · Durability**  
+- [x] **SF-24 · P0 · Durability**  
   Depends on SF-19, SF-21, SF-22. Restart persistent test database and verify original invoice, movements and payment allocations.
 
 ## Week 7 • Location capture
@@ -231,3 +231,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 8e15aeb / 4a5ce66 | SF-21 / backend mvnw.cmd verify -Dit.test=InvoiceIT | JDK 21 Windows PG 17.12 native | Renderer failure, retry, unchanged price, access | InvoiceIT passed and A4 visually reviewed. Client build passed | Pass | docs/evidence/SF-21.txt |
 | b62ddb9 / 30f4150 | SF-22 / backend mvnw.cmd verify -Dit.test=PaymentsIT | JDK 21 Windows PG 17.12 native | Collect 383 once, all methods, supplier balance and denied overpayments | 2 IT + client lint, types, unit checks passed. Browser flow pending | Pass | docs/evidence/SF-22.txt |
 | 72813a7 / 57c53cc | SF-23 / backend mvnw.cmd verify -Dit.test=DashboardIT | JDK 21 Windows PG 17.12 native | Sales, purchases, counts and debt | DashboardIT + 14 Chrome checks passed. See overview PNGs | Pass | docs/evidence/SF-23.txt |
+| 72c9b40 | SF-24 / backend mvnw.cmd verify -Dit.test=DurabilityIT | JDK 21 Windows PG 17.12 native | Persist invoice, stock, allocations and replay through PostgreSQL restart | New start time. Same snapshot, 460 paid, 8 remaining and replay passed | Pass | docs/evidence/SF-24.txt |
