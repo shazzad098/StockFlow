@@ -128,3 +128,9 @@ The ledger participates in the caller's transaction. Lock every affected variant
 
 Run `./mvnw verify -Dit.test=LedgerIT` in backend to apply V003 from empty and from V002, try to mutate an existing movement, and compare the balances with the ledger sums.
 See [purchase API examples](docs/purchasing.md) for draft, approval and allocation rules.
+
+## Atomic commands
+
+V004 adds sales, immutable invoice snapshots, settlement targets and delivery snapshots. V005 adds the request key, audit log and outbox. No worker may observe an event until the business transaction commits. The claim service requires an existing transaction and a typed, normalized command. Each caller must authorize the operation first and supply a current authorization check for replay. Keys are scoped by actor and operation including any target ID. The saved response excludes provider references, addresses and credentials.
+
+Run `./mvnw verify -Dit.test=IntentsIT` from backend for the V003 to V004 to V005 path. The rollback fixture writes an audit row and event, throws before returning and checks all three tables outside the failed transaction. A subsequent claim must succeed. A changed payload or withdrawn permission must prevent replay.

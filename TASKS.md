@@ -54,7 +54,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-14 · P0 · Purchase orders**  
   Depends on SF-11, SF-12, SF-13. Approve draft, check supplier invoice uniqueness and freight shares. Approval cannot change stock.
 
-- [ ] **SF-15 · P0 · Atomic write infrastructure**  
+- [x] **SF-15 · P0 · Atomic write infrastructure**  
   Depends on SF-13. Apply V004 and V005. Build request claims, invoice constraints, audit and outbox. Rollback releases claim.
 
 - [ ] **SF-16 · P0 · Partial receiving**  
@@ -222,3 +222,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | a8de1fe / be9685a | SF-12 / backend mvnw.cmd verify -Dit.test=PartnersIT | JDK 21 Windows PG 17.12 native | Two addresses, supplier SKUs, reject cashier credit changes | 2 IT, 3 unit and 11 browser checks passed | Pass | docs/evidence/SF-12.txt |
 | 1a5cad7 | SF-13 / backend mvnw.cmd verify -Dit.test=LedgerIT | JDK 21 Windows PG 17.12 native | V002 to V003, rollback, immutable ledger and +10 opening | 2 IT passed, reconciled all balances | Pass | docs/evidence/SF-13.txt |
 | 47866b1 | SF-14 / backend mvnw.cmd verify -Dit.test=OrderIT | JDK 21 Windows PG 17.12 native | Draft, approve, duplicate invoice and cent allocation | OrderIT passed, stock and payable zero. Purchase UI follows with receiving | Pass | docs/evidence/SF-14.txt |
+| f746e25 | SF-15 / backend mvnw.cmd verify -Dit.test=IntentsIT | JDK 21 Windows PG 17.12 native | Sequential migrations, key, rollback, replay and invoice constraints | 2 integration tests passed, all 5 migrations validated | Pass | docs/evidence/SF-15.txt |
