@@ -18,6 +18,9 @@ import org.testcontainers.containers.PostgreSQLContainer;
 public abstract class PostgresITSupport {
     private record Database(String url, String user, String password) {}
 
+    private interface Restart { void run() throws Exception; }
+    private static Restart restart;
+    protected static void restartIsolatedCluster() throws Exception {restart.run();}
     private static final Database DB = createDatabase();
 
     @DynamicPropertySource
@@ -35,6 +38,14 @@ public abstract class PostgresITSupport {
         if (bin == null || bin.isBlank()) {
             var postgres = new PostgreSQLContainer<>("postgres:17.12").withDatabaseName("stockflow_test");
             postgres.start();
+            restart=()->{
+                postgres.getDockerClient().restartContainerCmd(postgres.getContainerId()).exec();
+                org.awaitility.Awaitility.await().atMost(60,TimeUnit.SECONDS).until(()->{
+                    try(var connection=DriverManager.getConnection(postgres.getJdbcUrl(),postgres.getUsername(),postgres.getPassword())){
+                        return connection.isValid(2);
+                    } catch(java.sql.SQLException ex){return false;}
+                });
+            };
             return new Database(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
         }
         try {
@@ -64,6 +75,7 @@ public abstract class PostgresITSupport {
         var ctl = bin.resolve("pg_ctl");
         run(ctl, root, "start", "-w", "-D", data.toString(), "-l", root.resolve("server.log").toString(),
                 "-o", "-p " + port + " -h 127.0.0.1");
+        restart=()->run(ctl,root,"restart","-m","fast","-w","-D",data.toString(),"-l",root.resolve("server.log").toString());
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             try {
                 run(ctl, root, "stop", "-m", "fast", "-w", "-D", data.toString());
@@ -86,7 +98,7 @@ public abstract class PostgresITSupport {
         var log = root.resolve("bootstrap.log").toFile();
         var process = new ProcessBuilder(command).redirectErrorStream(true)
                 .redirectOutput(ProcessBuilder.Redirect.appendTo(log)).start();
-        if (!process.waitFor(60, TimeUnit.SECONDS)) {
+        if (!process.waitFor(180, TimeUnit.SECONDS)) {
             process.destroyForcibly();
             throw new IOException("Timed out. See " + log);
         }
