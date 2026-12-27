@@ -26,3 +26,18 @@ Keep local tools, credentials, storage, exports and test databases out of Git.
 Use Node 22.12+ or a later supported release with npm. Start in frontend. Install the lockfile with `npm ci`. Run `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build` and `npm run test:browser`. The browser suite starts its own Vite dev server on port 5173 and uses installed Chrome. Set STOCKFLOW_BROWSER to msedge for Edge. Close any previous Vite instance before testing.
 
 During development, use `npm run dev`. Vite proxies /api to Spring on loopback port 8080. All type and font assets are bundled locally. The navigation drawer uses a native modal dialog to restore focus to its trigger on Escape.
+
+## PostgreSQL
+
+For development, set the Spring variables in .env.example in the calling shell, including a new private password. Run `docker compose -f infra/compose.yaml up -d db` from the root. The database stays on loopback port 55432. Use `docker compose -f infra/compose.yaml stop db` to stop it without destroying the volume.
+
+For tests, `mvnw.cmd verify` defaults to Testcontainers with PostgreSQL 17.12. If Docker is unavailable, point STOCKFLOW_TEST_PG_BIN at a local PostgreSQL bin directory containing initdb, pg_ctl and postgres. The suite initializes a new password-protected cluster under backend/target, starts it on a temporary loopback port, creates stockflow_test and requests shutdown when the test JVM exits. This path does not use your development database. Only run Maven clean after tests have stopped.
+
+This Windows workspace has the binaries locally. To reproduce from the repository root with Node and JDK 21:
+
+```powershell
+npm.cmd install --prefix .tools --ignore-scripts --no-audit --no-fund @embedded-postgres/windows-x64@17.12.0-beta.19
+$env:STOCKFLOW_TEST_PG_BIN = (Resolve-Path .tools/node_modules/@embedded-postgres/windows-x64/native/bin).Path
+Set-Location backend
+.\mvnw.cmd verify
+```

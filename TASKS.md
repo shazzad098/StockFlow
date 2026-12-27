@@ -15,7 +15,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-03 · P0 · Initialize client**  
   Depends on SF-01. Create strict React TypeScript app, UI tokens, lockfile, lint, typecheck, test:ci, build and dev scripts. Render shell.
 
-- [ ] **SF-04 · P0 · Prepare PostgreSQL**  
+- [x] **SF-04 · P0 · Prepare PostgreSQL**  
   Depends on SF-02. Add infra/compose.yaml, isolated test profile and Testcontainers. Verify two independent connections.
 
 - [ ] **SF-05 · P0 · HTTP conventions**  
@@ -211,3 +211,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 6d29d70 | SF-01 / node docs/check-foundation.mjs | Windows / Node 26 | Independent fixtures, ERD and four roles | Reviewed scope and ERD, verified 98300 / 38300 / 22000 cents | Pass | docs/foundation.md |
 | 4d55d75 | SF-02 / backend/mvnw.cmd verify in backend | Windows JDK 21.0.13.1 / Maven 3.9.11 | Unit and web context start | 1 unit + 1 IT passed, DB excluded | Pass | docs/evidence/SF-02.md |
 | 794203d | SF-03 / frontend npm run lint, typecheck, test:ci, build, test:browser | Windows Node 26.8.2 Chrome | Responsive shell and scripts | 1 unit + 4 Chrome checks passed, build clean | Pass | docs/evidence/SF-03.txt |
+| 1f97159 | SF-04 / backend mvnw.cmd verify -Dit.test=ConnectionsIT | JDK 21 Windows PG 17.12 native | Two simultaneous sessions | Distinct PIDs and transaction IDs. Docker path untested | Pass | docs/evidence/SF-04.txt |
