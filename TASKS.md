@@ -79,7 +79,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-21 · P0 · Invoice renderer**  
   Depends on SF-18. Render committed snapshots with outbox. Verify retries and unchanged reprint after price edit.
 
-- [ ] **SF-22 · P0 · Payments**  
+- [x] **SF-22 · P0 · Payments**  
   Depends on SF-16, SF-18. Record cash, bank, bKash and Nagad. Collect 383 once and reject overpayment or duplicate references.
 
 - [ ] **SF-23 · P0 · Dashboard**  
@@ -229,3 +229,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | f5965d1 | SF-19 / backend mvnw.cmd verify -Dit.test=ConcurrencyIT | JDK 21 Windows PG 17.12 native | T04 50 races and duplicate key | 50 single invoices. 20 left 2, 30 left 3. Same-key race one replay | Pass | docs/evidence/SF-19.txt |
 | 5a6fa1f | SF-20 / backend mvnw.cmd package + frontend npm run test:browser | JDK 21, PostgreSQL 17.12 demo, Chrome | Keyboard, shortage, replay and invoice | 13 browser tests passed. Same invoice after lost response, 8 left from 10 | Pass | docs/evidence/SF-20.txt |
 | 8e15aeb / 4a5ce66 | SF-21 / backend mvnw.cmd verify -Dit.test=InvoiceIT | JDK 21 Windows PG 17.12 native | Renderer failure, retry, unchanged price, access | InvoiceIT passed and A4 visually reviewed. Client build passed | Pass | docs/evidence/SF-21.txt |
+| b62ddb9 / 30f4150 | SF-22 / backend mvnw.cmd verify -Dit.test=PaymentsIT | JDK 21 Windows PG 17.12 native | Collect 383 once, all methods, supplier balance and denied overpayments | 2 IT + client lint, types, unit checks passed. Browser flow pending | Pass | docs/evidence/SF-22.txt |

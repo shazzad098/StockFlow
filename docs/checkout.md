@@ -51,3 +51,23 @@ $headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
 Invoke-StockFlowApi POST "invoices/$id/render" @{}
 $headers.Remove('Idempotency-Key')
 ```
+
+## Settlement
+
+Use a registered buyer with enough credit and a received variant at BDT 230, with zero VAT. The document remains unchanged after debt collection. Only the open balance changes. Test on synthetic records.
+
+```powershell
+$cart = @{customerId=$buyer.id;items=@(@{variantId=$sku;quantity=2});method='CASH';paid='77.00'}
+$cart.previewId = (Invoke-StockFlowApi POST sales/preview $cart).previewId
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+$sale = Invoke-StockFlowApi POST sales $cart
+$body = @{direction='IN';method='BANK';amount='383.00';providerRef='DEMO-SETTLEMENT';allocations=@(@{saleId=$sale.id;amount='383.00'})}
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+$collection = Invoke-StockFlowApi POST payments $body
+$repeat = Invoke-StockFlowApi POST payments $body
+$collection.id -eq $repeat.id
+$headers.Remove('Idempotency-Key')
+Invoke-StockFlowApi GET "sales/$($sale.id)"
+```
+
+For a supplier use direction OUT and purchaseId on each allocation. Amounts must sum to the payment. All documents must have the same trading partner. Staff manually verify any non-cash reference. No money is transferred by this application.
