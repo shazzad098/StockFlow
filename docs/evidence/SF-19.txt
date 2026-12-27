@@ -1,0 +1,58 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.234 s -- in bd.edu.seu.stockflow.ClockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.170 s -- in bd.edu.seu.stockflow.PricingTest
+2026-12-27T23:15:44.694+06:00  INFO 7528 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:49910/stockflow_test (PostgreSQL 17.12)
+2026-12-27T23:15:45.701+06:00  INFO 7528 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v005 (execution time 00:00.479s)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 39.79 s -- in bd.edu.seu.stockflow.ConcurrencyIT
+[INFO] BUILD SUCCESS
+[INFO] Total time:  55.903 s
+Race 01 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 02 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 03 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 04 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 05 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 06 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 07 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 08 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 09 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 10 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 11 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 12 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 13 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 14 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 15 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+Race 16 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 17 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 18 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 19 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 20 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 21 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 22 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+Race 23 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+Race 24 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 25 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 26 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 27 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 28 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 29 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 30 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 31 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 32 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 33 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 34 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 35 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 36 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 37 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 38 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 39 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 40 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 41 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+Race 42 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=3
+Race 43 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 44 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 45 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 46 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=2
+Race 47 sessions 4260/8368 committed=1 conflicts=1 invoices=1 stock=3
+Race 48 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+Race 49 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+Race 50 sessions 8368/4260 committed=1 conflicts=1 invoices=1 stock=2
+T04 passed 50 races. Remaining 2: 20, remaining 3: 30

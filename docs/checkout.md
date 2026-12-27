@@ -18,3 +18,9 @@ $headers.Remove('Idempotency-Key')
 Only a current-price, full-payment walk-in purchase with no discount, delivery or special tier can omit the preview. Valid methods are CASH, BANK, BKASH and NAGAD. Non-cash payments require a manually verified providerRef. Avoid logging this field. Use the same key and unchanged body for an unknown result. A successful replay includes Idempotent-Replay true. Changed input for a committed key produces KEY_REUSED.
 
 For the rollback demonstration use the isolated CheckoutIT test configuration. It registers a synchronous test listener that aborts a two-line sale immediately after the invoice insert. The test obtains a new physical connection, compares table counts, verifies stock and retries the same key. No endpoint can enable this failure.
+
+## Concurrency demonstration
+
+From backend, run `./mvnw verify -Dit.test=ConcurrencyIT` with an isolated test database. The two worker threads open transactions, record PostgreSQL backend PIDs and wait at a bounded barrier. Both then call the proxied checkout method. Only a 409 INSUFFICIENT_STOCK is an expected rejected sale. Other worker errors fail the run. Each round has a fresh variant, its own committed ten-unit opening and unique request keys. This resets the fixture without truncating any shared table.
+
+The test checks exactly one successful checkout, one deduction, one sale line and one invoice linked to an allocation and a PDF event. It compares units sold with the final balance, reconciles every inventory row and checks the final number of sales and key claims across all rounds. A separate two-session race submits the same command with one key. Its results must carry identical IDs and exactly one replay flag.
