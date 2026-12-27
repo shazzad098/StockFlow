@@ -38,7 +38,7 @@ public abstract class PostgresITSupport {
     }
 
     private static void startCopy(Path directory,int port) throws Exception {
-        run(nativeCtl,cluster,"start","-w","-D",directory.toString(),"-l",cluster.resolve("server.log").toString(),
+        run(nativeCtl,cluster,"start","-w","-D",directory.toString(),"-l",cluster.resolve(directory.getFileName()+".log").toString(),
                 "-o","-p "+port+" -h 127.0.0.1");
     }
 
@@ -145,4 +145,5 @@ public abstract class PostgresITSupport {
         if (process.exitValue() != 0) throw new IOException("PostgreSQL failed. See " + log);
     }
 }
+
 
