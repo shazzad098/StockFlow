@@ -8,7 +8,7 @@ type Bill={id:number;due:string;total:string;label:string;partner:string}
 type Purchase={id:number;due:string;landedTotal:string;supplierInvoiceNo:string;supplier:string}
 type Intent={key:string;body:unknown}
 export function Payments({manage}:{manage:boolean}){
-  const [outgoing,out]=useState(false)
+  const [outgoing,out]=useState(manage&&new URLSearchParams(location.search).get('direction')==='OUT')
   const [page,go]=useState(0)
   const [revision,reload]=useState(0)
   const [error,report]=useState('')

@@ -15,6 +15,7 @@ import {Inventory} from './features/purchasing/Inventory'
 import {Pos} from './features/sales/Pos'
 import {InvoicePreview,Sales} from './features/sales/Sales'
 import {Payments} from './features/finance/Payments'
+import {Dashboard} from './features/reporting/Dashboard'
 import './styles.css'
 
 const routes=[
@@ -33,7 +34,7 @@ const routes=[
 ]
 const permitted=(user:Staff)=>routes.filter(route=>user.capabilities.includes(route.cap))
 const basePath=(path:string)=>/^\/sales\/\d+$/.test(path)?'/sales':path
-const requested=location.pathname
+const requested=location.pathname+location.search
 function clear(){
   forgetToken()
   history.replaceState(null,'','/login')
@@ -44,14 +45,14 @@ function App(){
   const [failed,setFailed]=useState(false)
   function end(){clear();setUser(null);setFailed(false)}
   function enter(person:Staff,path:string){
-    history.replaceState(null,'',permitted(person).some(r=>r.path===basePath(path))?path:landing(person))
+    history.replaceState(null,'',permitted(person).some(r=>r.path===basePath(path.split("?")[0]!))?path:landing(person))
     setUser(person)
   }
   useEffect(()=>{
     let active=true
     function refresh(){
       api<Staff>('/sessions/current').then(person=>{
-        if(active){offline(false);enter(person,location.pathname)}
+        if(active){offline(false);enter(person,location.pathname+location.search)}
       }).catch(error=>{
         if(!active)return
         if(error instanceof ApiFailure&&error.problem.status===401)end()
@@ -93,6 +94,7 @@ function App(){
         {['customers','suppliers'].includes(route.cap)?<Directory supplier={route.cap==='suppliers'} manage={user.capabilities.includes('purchases')}/>:
     route.cap==='inventory'?<Inventory/>:
     route.cap==='purchases'?<Purchases/>:
+    route.cap==='dashboard'?<Dashboard/>:
     route.cap==='pos'?<Pos actorId={user.id} manage={user.capabilities.includes('purchases')}/>:
     route.path==='/payments'?<Payments manage={user.capabilities.includes('purchases')}/>:
     route.cap==='sales'?(location.pathname==='/sales'?<Sales/>:<InvoicePreview id={location.pathname.slice(7)}/>):

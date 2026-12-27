@@ -62,7 +62,15 @@ export function InvoicePreview({id}:{id:string}){
 export function Sales(){
   const [page,go]=useState(0)
   const [q,change]=useState('')
-  const {data,error}=useRead<Page<Sale>>('/sales?page='+page+'&q='+encodeURIComponent(q))
+  const params=new URLSearchParams(location.search)
+  const month=params.get('month')
+  if(month&&/^\d{4}-(0[1-9]|1[0-2])$/.test(month)){
+    const end=new Date(month+'-01T00:00:00Z')
+    end.setUTCMonth(end.getUTCMonth()+1,0)
+    params.set('from',month+'-01');params.set('to',end.toISOString().slice(0,10))
+  }
+  const dates=params.has('from')&&params.has('to')?'from='+encodeURIComponent(params.get('from')!)+'&to='+encodeURIComponent(params.get('to')!)+'&':''
+  const {data,error}=useRead<Page<Sale>>('/sales?'+dates+'page='+page+'&q='+encodeURIComponent(q))
   return <>
     <label>Invoice number<input type="search" value={q} onChange={e=>{change(e.target.value);go(0)}}/></label>
     {error&&<p role="alert">{error}</p>}

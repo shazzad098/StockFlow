@@ -21,7 +21,7 @@ function LedgerDrawer({id}:{id:number}){
 }
 export function Inventory(){
   const [page,go]=useState(0)
-  const [status,select]=useState('')
+  const [status,select]=useState(new URLSearchParams(location.search).get('status')||'')
   const [open,toggle]=useState<number>()
   const {data,error}=useRead<Page<Stock>>('/inventory?page='+page+(status?'&status='+status:''))
   return <>
