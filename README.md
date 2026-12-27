@@ -119,3 +119,11 @@ V002 adds master data and warehouse balances. On each variant insert, a PostgreS
 
 See [catalogue API examples](docs/catalogue.md) for product creation, variant changes, images and archive.
 See [partner API examples](docs/partners.md) for supplier SKUs, customer credit and address book operations.
+
+## Stock ledger
+
+V003 creates purchase orders, partial receipt tables and immutable movement history. An opening is an internal operation in the inventory ledger. A new SKU has a lockable zero row. A first opening of ten units at 160.000000 posts one positive movement. Repeating the opening is rejected even if later sales bring on-hand back to zero.
+
+The ledger participates in the caller's transaction. Lock every affected variant in ascending ID order, then every warehouse and variant pair before computing changes. Only the ledger updates the balance and writes movements. Inventory movement sources must belong to that inventory row. The test fixture uses a separate committed setup and a rolled-back opening before checking the actual opening.
+
+Run `./mvnw verify -Dit.test=LedgerIT` in backend to apply V003 from empty and from V002, try to mutate an existing movement, and compare the balances with the ledger sums.
