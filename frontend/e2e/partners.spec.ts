@@ -30,6 +30,7 @@ test('manager saves credit and two addresses and cashier sees no limit',async({p
   await login('till-a')
   await expect(card).toContainText('Test lane 0')
   await expect(card).not.toContainText('800.00')
-  await card.getByText('Edit').click()
+  await card.getByRole('button',{name:'Edit',exact:true}).click()
   await expect(page.getByLabel('Credit limit')).toHaveCount(0)
 })
+
