@@ -9,7 +9,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-01 · P0 · Foundation**  
   Depends on no prior task. Document scope, four roles, second driver, OSA-018 and BDT 983 fixtures. Record design decisions and ERD.
 
-- [ ] **SF-02 · P0 · Initialize backend**  
+- [x] **SF-02 · P0 · Initialize backend**  
   Depends on SF-01. Create Java 21 Maven wrapper, Spring dependencies, test and integration phases. Verify context startup.
 
 - [ ] **SF-03 · P0 · Initialize client**  
@@ -209,3 +209,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 |---|---|---|---|---|---|---|
 | Pending | SF-19 / T04 | PostgreSQL test profile | One committed sale per race | Not run | Pending | To be recorded |
 | 6d29d70 | SF-01 / node docs/check-foundation.mjs | Windows / Node 26 | Independent fixtures, ERD and four roles | Reviewed scope and ERD, verified 98300 / 38300 / 22000 cents | Pass | docs/foundation.md |
+| 4d55d75 | SF-02 / backend/mvnw.cmd verify in backend | Windows JDK 21.0.13.1 / Maven 3.9.11 | Unit and web context start | 1 unit + 1 IT passed, DB excluded | Pass | docs/evidence/SF-02.md |
