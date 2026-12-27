@@ -22,9 +22,9 @@ export function message(error:unknown){
 export function Pager<T>({page,go}:{page:Page<T>;go:(n:number)=>void}){
   if(page.totalPages<2)return null
   return <div className="flex items-center justify-between gap-2">
-    <Button variant="outline" disabled={page.page===0} onClick={()=>go(page.page-1)}>Previous</Button>
+    <Button type="button" variant="outline" disabled={page.page===0} onClick={()=>go(page.page-1)}>Previous</Button>
     <span>{page.page+1} / {page.totalPages}</span>
-    <Button variant="outline" disabled={page.page+1>=page.totalPages} onClick={()=>go(page.page+1)}>Next</Button>
+    <Button type="button" variant="outline" disabled={page.page+1>=page.totalPages} onClick={()=>go(page.page+1)}>Next</Button>
   </div>
 }
 export function text(data:FormData,key:string){return String(data.get(key)??'').trim()}
