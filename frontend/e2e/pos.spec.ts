@@ -32,8 +32,12 @@ test('keyboard cart, shortage and lost response replay',async({page})=>{
   await login('till-a')
   const search=page.getByRole('searchbox')
   await expect(search).toBeFocused()
+  await search.fill('test lamp')
+  await search.press('Enter')
+  await expect(page.getByRole('button',{name:new RegExp(key+' · Test lamp')})).toBeVisible()
+  await search.fill('')
   for(let i=1;i<=2;i++){
-    await page.keyboard.type(key)
+    await page.keyboard.type(i===1?key.toLowerCase():key)
     await page.keyboard.press('Enter')
     await expect(page.getByLabel('Quantity')).toHaveValue(String(i))
   }
@@ -77,3 +81,4 @@ test('keyboard cart, shortage and lost response replay',async({page})=>{
   await expect(page.getByText(/Payment #.* recorded/)).toBeVisible()
   await expect(bill).toContainText('Due BDT 0.00')
 })
+

@@ -49,7 +49,7 @@ Braces denote path parameters. Fields listed for each operation are the principa
 | GET /products/{id} | AMC | variant list, safe prices |
 | PATCH /products/{id} | AM V | name, categoryId, active → archive without erasing history |
 | POST /products/{id}/variants | AM | sku, label, unit, prices, minimumStock → variant with inventory row |
-| GET /variants | AMC | q, barcode, warehouseId, availableOnly → paginated matches |
+| GET /variants | AMC | sku (exact), q (substring), barcode, warehouseId, availableOnly → paginated matches |
 | PATCH /variants/{id} | AM V | prices, thresholds, active, reason → updated version |
 | POST /products/{id}/image | AM | multipart image → media key |
 | GET /variants/{id}/barcode | AM | printable label PDF |
@@ -207,3 +207,4 @@ A driver subsequently uses version 1 for pickup. A replay of the original assign
 | 503 | LOCK_RETRY_EXHAUSTED, PROVIDER_UNAVAILABLE | Retry unchanged intent after delay or select approved fallback |
 
 Never return stack traces, raw SQL or secret values. Validate OpenAPI schemas against actual DTOs. Add integration cases for unauthorized IDs, missing keys, stale state, duplicate replay, partial payments and the example arithmetic.
+

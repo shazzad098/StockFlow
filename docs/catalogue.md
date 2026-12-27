@@ -15,6 +15,7 @@ $id = $product.id
 Invoke-StockFlowApi POST "products/$id/variants" @{sku='OSA-005';label='5 W';unit='pc';purchaseCost='55.00';retailPrice='90.00';wholesalePrice='80.00'}
 Invoke-StockFlowApi GET "products/$id"
 Invoke-StockFlowApi GET 'products?q=osaka'
+Invoke-StockFlowApi GET 'variants?sku=osa-018'
 Invoke-StockFlowApi GET 'variants?q=OSA-018'
 $variant = $product.variants[0]
 Invoke-StockFlowApi PATCH "variants/$($variant.id)" @{version=$variant.version;retailPrice='240.00';reason='Demo price change'}
@@ -26,3 +27,4 @@ Invoke-StockFlowApi PATCH "products/$id" @{version=$current.version;active=$fals
 ```
 
 Acquisition cost is omitted for cashiers, including reads of individual products. Archive keeps the underlying rows and hides the product from checkout search. Use active=false in a manager product query to retrieve archived products. Image uploads accept decodable PNG or JPEG and are re-encoded outside the web root. The record and the optional upload use separate HTTP requests.
+
