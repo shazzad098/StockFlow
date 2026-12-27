@@ -32,7 +32,7 @@ public class Orders {
 
     private static final String FROM=" from purchases p join suppliers s on s.id=p.supplier_id";
     private static final String COLUMNS="""
-        p.*,s.company,coalesce((select sum(landed_total) from receipts r where r.purchase_id=p.id),0.00) landed
+        p.*,s.company,coalesce((select sum(landed_total) from receipts r where r.purchase_id=p.id),0.00) landed, coalesce((select sum(amount) from payment_allocations where purchase_id=p.id),0.00) settled
         """;
 
     private Order order(ResultSet r,int index) throws SQLException {
@@ -45,7 +45,7 @@ public class Orders {
                 row.getString("discount_share"),row.getString("freight_share")),id);
         return new Order(id,r.getLong("version"),r.getLong("supplier_id"),r.getString("company"),
                 r.getString("supplier_invoice_no"),r.getString("state"),r.getString("discount"),r.getString("freight"),
-                r.getObject("promised_on",LocalDate.class),lines,r.getString("landed"),r.getString("landed"));
+                r.getObject("promised_on",LocalDate.class),lines,r.getString("landed"),r.getBigDecimal("landed").subtract(r.getBigDecimal("settled")).toPlainString());
     }
 
     public Order get(long id) {
