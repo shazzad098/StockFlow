@@ -14,8 +14,13 @@ import org.springframework.security.web.csrf.CsrfException;
 @EnableMethodSecurity
 public class WebSecurity {
     @Bean
-    SecurityFilterChain security(HttpSecurity http, ObjectMapper mapper) throws Exception {
-        return http.authorizeHttpRequests(auth -> auth
+    SecurityFilterChain security(HttpSecurity http, ObjectMapper mapper, bd.edu.seu.stockflow.identity.application.StaffService staff) throws Exception {
+        return http.addFilterBefore(new bd.edu.seu.stockflow.identity.web.SessionFilter(staff),
+                        org.springframework.security.web.authentication.AnonymousAuthenticationFilter.class)
+                .authorizeHttpRequests(auth -> auth
+                    .requestMatchers(HttpMethod.POST,"/api/v1/sessions").permitAll()
+                    .requestMatchers("/api/v1/reports/**","/api/v1/dashboard","/api/v1/suppliers/**","/api/v1/purchases/**")
+                        .hasAnyRole("ADMIN","MANAGER")
                     .requestMatchers(HttpMethod.GET,"/api/v1/csrf","/api/v1/openapi").permitAll()
                     .requestMatchers("/api/**").authenticated()
                     .anyRequest().permitAll())
@@ -38,3 +43,4 @@ public class WebSecurity {
         mapper.writeValue(response.getOutputStream(),error);
     }
 }
+
