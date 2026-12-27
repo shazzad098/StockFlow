@@ -1,0 +1,19 @@
+name: stockflow
+services:
+  db:
+    image: postgres:17.12
+    environment:
+      POSTGRES_DB: stockflow_local
+      POSTGRES_USER: stockflow_local
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?Use a private development password}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - stockflow-local:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stockflow_local -d stockflow_local"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  stockflow-local: {}

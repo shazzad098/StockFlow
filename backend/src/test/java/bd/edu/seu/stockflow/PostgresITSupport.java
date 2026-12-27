@@ -1,0 +1,95 @@
+package bd.edu.seu.stockflow;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.DriverManager;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.testcontainers.containers.PostgreSQLContainer;
+
+@SpringBootTest
+@ActiveProfiles("test")
+public abstract class PostgresITSupport {
+    private record Database(String url, String user, String password) {}
+
+    private static final Database DB = createDatabase();
+
+    @DynamicPropertySource
+    static void configure(DynamicPropertyRegistry properties) {
+        properties.add("spring.datasource.url", DB::url);
+        properties.add("spring.datasource.username", DB::user);
+        properties.add("spring.datasource.password", DB::password);
+        properties.add("spring.flyway.url", DB::url);
+        properties.add("spring.flyway.user", DB::user);
+        properties.add("spring.flyway.password", DB::password);
+    }
+
+    private static Database createDatabase() {
+        var bin = System.getenv("STOCKFLOW_TEST_PG_BIN");
+        if (bin == null || bin.isBlank()) {
+            var postgres = new PostgreSQLContainer<>("postgres:17.12").withDatabaseName("stockflow_test");
+            postgres.start();
+            return new Database(postgres.getJdbcUrl(), postgres.getUsername(), postgres.getPassword());
+        }
+        try {
+            return startIsolatedCluster(Path.of(bin).toAbsolutePath());
+        } catch (Exception e) {
+            throw new IllegalStateException("Cannot start isolated PostgreSQL", e);
+        }
+    }
+
+    // Only accepts the location of executables. Never attach tests to a pre-existing cluster.
+    private static Database startIsolatedCluster(Path bin) throws Exception {
+        var root = Files.createTempDirectory(Path.of("target"), "pg-test-").toAbsolutePath();
+        var data = root.resolve("data");
+        String user = "stockflow_test";
+        String password = UUID.randomUUID().toString();
+        var secret = Files.writeString(root.resolve("secret"), password);
+        try {
+            run(bin.resolve("initdb"), root, "-D", data.toString(), "-U", user,
+                    "--encoding=UTF8", "--locale=C", "--auth=scram-sha-256", "--pwfile=" + secret);
+        } finally {
+            Files.deleteIfExists(secret);
+        }
+        int port;
+        try (var socket = new ServerSocket(0)) {
+            port = socket.getLocalPort();
+        }
+        var ctl = bin.resolve("pg_ctl");
+        run(ctl, root, "start", "-w", "-D", data.toString(), "-l", root.resolve("server.log").toString(),
+                "-o", "-p " + port + " -h 127.0.0.1");
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            try {
+                run(ctl, root, "stop", "-m", "fast", "-w", "-D", data.toString());
+            } catch (Exception e) {
+                System.err.println("Test cluster shutdown failed at " + root);
+            }
+        }));
+        String base = "jdbc:postgresql://127.0.0.1:" + port + "/";
+        try (var connection = DriverManager.getConnection(base + "postgres", user, password);
+             var statement = connection.createStatement()) {
+            statement.execute("CREATE DATABASE stockflow_test");
+        }
+        return new Database(base + "stockflow_test", user, password);
+    }
+
+    private static void run(Path executable, Path root, String... arguments) throws Exception {
+        var command = new java.util.ArrayList<String>();
+        command.add(executable.toString());
+        command.addAll(java.util.List.of(arguments));
+        var log = root.resolve("bootstrap.log").toFile();
+        var process = new ProcessBuilder(command).redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.appendTo(log)).start();
+        if (!process.waitFor(60, TimeUnit.SECONDS)) {
+            process.destroyForcibly();
+            throw new IOException("Timed out. See " + log);
+        }
+        if (process.exitValue() != 0) throw new IOException("PostgreSQL failed. See " + log);
+    }
+}
