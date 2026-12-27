@@ -29,7 +29,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-07 · P0 · Sessions and access**  
   Depends on SF-05, SF-06. Implement login, logout, CSRF, profile, staff administration and suspension. Pass revoked-session checks.
 
-- [ ] **SF-08 · P0 · Role navigation**  
+- [x] **SF-08 · P0 · Role navigation**  
   Depends on SF-07. Test each landing route, logout cleanup, direct links, keyboard focus and mobile shell.
 
 - [ ] **SF-09 · P0 · Automated checks**  
@@ -215,3 +215,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 8376578 | SF-05 / backend mvnw.cmd verify -Dit.test=HttpIT | JDK 21 Windows | Validate wire DTOs, 400/422 and OpenAPI | 3 HTTP tests, frontend lint, typecheck and 3 tests passed | Pass | docs/evidence/SF-05.txt |
 | 49de339 | SF-06 / backend mvnw.cmd verify -Dit.test=IdentityMigrationIT | JDK 21 Windows PG 17.12 native | V001 empty database, roles, login and default constraints | Flyway validated, four roles and one MAIN. All four invalid inserts rejected | Pass | docs/evidence/SF-06.txt |
 | a3c7422 | SF-07 / backend mvnw.cmd verify -Dit.test=SessionIT,HttpIT | JDK 21 Windows PG 17.12 native | Revoke sessions and enforce access | 5 IT passed including role change, suspension, password and CSRF | Pass | docs/evidence/SF-07.txt |
+| 265a5a6 | SF-08 / frontend npm run test:browser with demo env | Chrome, demo PG 17.12 | 4 landings, direct links, logout, focus | 5 demo + 4 simulated responsive browser tests, 3 unit tests, lint, types and build passed | Pass | docs/evidence/SF-08.txt |

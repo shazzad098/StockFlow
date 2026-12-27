@@ -102,3 +102,7 @@ Invoke-StockFlowApi DELETE sessions/current
 ```
 
 A role change or suspension invalidates outstanding session tickets on their next authenticated call. The requesting administrator cannot suspend themselves or remove their own administrator role. Password reset is part of SF-31.
+
+## Navigation checks
+
+Set STOCKFLOW_E2E_PASSWORD in the test terminal only to exercise all role checks against a dedicated demo server. Use `npm run test:browser` in frontend. Without that value the four responsive checks run with a simulated session and the five server-backed checks are reported as skipped. No credentials are saved by the browser suite.
