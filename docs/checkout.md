@@ -37,3 +37,17 @@ Invoke-StockFlowApi GET "sales/$($sale.id)"
 ```
 
 Cashier history is filtered by the signed-in cashier's ID. The detail view keeps the posted totals separate from the current balance. For the integration test in Chrome, use a fresh demo server and run `npm run test:browser -- e2e/pos.spec.ts`. The browser lets a checkout reach the server and drops the first response. The second attempt must carry the original key and return the original invoice.
+
+## Invoice download and recovery
+
+The worker renders committed snapshots to STORAGE_ROOT/invoices using OpenPDF. For names outside Latin fonts, install a system font with the required script so that Java can shape the text. Windows typically uses its logical Dialog font fallback. The print button requests only the PDF and observes Retry-After while a render is pending. A lease expires after two minutes. Five unsuccessful attempts mark the job DEAD. An administrator or manager can requeue a failed job. A reprint never modifies sale lines.
+
+```powershell
+$id = $sale.invoiceId
+# After the worker completes, as the owning cashier or a manager
+Invoke-WebRequest "$base/invoices/$id/pdf" -WebSession $browser -OutFile ./invoice.pdf
+# As a manager, if a fresh render is needed
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+Invoke-StockFlowApi POST "invoices/$id/render" @{}
+$headers.Remove('Idempotency-Key')
+```
