@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 336" fill="none">
+  <defs>
+    <pattern id="grid" width="48" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 12 24 0 48 12 24 24Z" stroke="#739fbc" opacity=".14"/>
+    </pattern>
+    <g id="carton" stroke="#112c46" stroke-width="2" stroke-linejoin="round">
+      <path d="m0 0 53-27L106 0 53 27Z" fill="#fcdfb2"/>
+      <path d="m0 0 53 27v60L0 60Z" fill="#e5a96c"/>
+      <path d="M53 27 106 0v60L53 87Z" fill="#bf7850"/>
+      <path d="M22-11 75 16v20l10-5V11L32-16Z" fill="#fff1d5" stroke="none"/>
+      <path d="m8 27 21 11v15L8 42Z" fill="#fff1d5" stroke="none"/>
+      <path d="m12 34 12 6m-12-2 8 4"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M0 133 255 5 520 138v74L266 335 0 205Z"/>
+  <path d="m64 106 63-32m142 206 57 28 146-73-77-39" stroke="#58e2cc" stroke-width="3" stroke-dasharray="7 6"/>
+  <path d="m32 190 155-78 156 78v18l-156 78-155-78Z" fill="#2c7a89"/>
+  <path d="m32 190 155-78 156 78-156 78Z" fill="#75c7c0"/>
+  <use href="#carton" x="135" y="79"/>
+  <use href="#carton" x="80" y="107"/>
+  <use href="#carton" x="190" y="107"/>
+  <use href="#carton" x="135" y="135"/>
+  <use href="#carton" x="135" y="72"/>
+  <g transform="translate(364 64)">
+    <path d="M48 0a48 48 0 0 1 48 48c0 34-48 89-48 89S0 82 0 48A48 48 0 0 1 48 0Z" fill="#48debf"/>
+    <circle cx="48" cy="47" r="23" fill="#112c46"/>
+    <path d="m38 48 7 7 14-16" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <ellipse cx="412" cy="209" rx="23" ry="10" stroke="#48debf" stroke-width="2"/>
+</svg>

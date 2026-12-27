@@ -20,3 +20,9 @@ On Unix use `./mvnw`. The wrapper downloads Maven 3.9.11 on first use. Surefire 
 The environment variable names are in [.env.example](.env.example). Supply values in the process environment. Spring does not load a .env file automatically. Use separate databases for local, demo, test and production. Only run against a database you created for that purpose. Hibernate validates the schema and Flyway owns migrations. Production uses the prod profile behind HTTPS.
 
 Keep local tools, credentials, storage, exports and test databases out of Git.
+
+## Client
+
+Use Node 22.12+ or a later supported release with npm. Start in frontend. Install the lockfile with `npm ci`. Run `npm run lint`, `npm run typecheck`, `npm run test:ci`, `npm run build` and `npm run test:browser`. The browser suite starts its own Vite dev server on port 5173 and uses installed Chrome. Set STOCKFLOW_BROWSER to msedge for Edge. Close any previous Vite instance before testing.
+
+During development, use `npm run dev`. Vite proxies /api to Spring on loopback port 8080. All type and font assets are bundled locally. The navigation drawer uses a native modal dialog to restore focus to its trigger on Escape.

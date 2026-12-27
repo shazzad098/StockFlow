@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource/noto-sans-bengali/bengali-400.css";
+@theme {
+  --font-sans: "Inter Variable", "Noto Sans Bengali", system-ui, sans-serif;
+  --color-canvas: #F4F7FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #112C46;
+  --color-muted: #475569;
+  --color-primary: #00776F;
+  --color-hover: #005D57;
+  --color-line: #CBD5E1;
+  --color-focus: #1D4ED8;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEF2F2;
+  --color-caution: #854D0E;
+  --color-caution-bg: #FEF9C3;
+  --color-success: #166534;
+  --color-success-bg: #F0FDF4;
+}
+@layer base {
+  body { @apply bg-canvas text-ink tabular-nums; }
+  h1 { @apply text-[28px] leading-9 font-bold tracking-tight; }
+  h2 { @apply text-xl leading-7 font-semibold; }
+  button:not(:disabled), select { cursor:pointer; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  label { @apply block text-sm font-semibold; }
+  input:not([type=checkbox]),select,textarea { @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 py-2 text-base font-normal; }
+  table { @apply w-full text-left text-sm leading-5; }
+  td,th { @apply border-b border-line px-4 py-3; }
+}
