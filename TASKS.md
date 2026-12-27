@@ -90,7 +90,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 
 ## Week 7 • Location capture
 
-- [ ] **SF-25 · P0 · Location picker**  
+- [x] **SF-25 · P0 · Location picker**  
   Depends on SF-12, SF-20. Save a manual pin. Test denied geolocation, tile outage, text list and attribution.
 
 - [ ] **SF-26 · P0 · Delivery creation**  
@@ -232,3 +232,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | b62ddb9 / 30f4150 | SF-22 / backend mvnw.cmd verify -Dit.test=PaymentsIT | JDK 21 Windows PG 17.12 native | Collect 383 once, all methods, supplier balance and denied overpayments | 2 IT + client lint, types, unit checks passed. Browser flow pending | Pass | docs/evidence/SF-22.txt |
 | 72813a7 / 57c53cc | SF-23 / backend mvnw.cmd verify -Dit.test=DashboardIT | JDK 21 Windows PG 17.12 native | Sales, purchases, counts and debt | DashboardIT + 14 Chrome checks passed. See overview PNGs | Pass | docs/evidence/SF-23.txt |
 | 72c9b40 | SF-24 / backend mvnw.cmd verify -Dit.test=DurabilityIT | JDK 21 Windows PG 17.12 native | Persist invoice, stock, allocations and replay through PostgreSQL restart | New start time. Same snapshot, 460 paid, 8 remaining and replay passed | Pass | docs/evidence/SF-24.txt |
+| d131e15 | SF-25 / frontend npm run test:browser -- e2e/maps.spec.ts | Chrome, PG 17.12 demo | Denied location and failed tiles | Manual pin saved. Attribution, text fallback and stale update verified | Pass | docs/evidence/SF-25.txt |
