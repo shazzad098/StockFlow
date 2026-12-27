@@ -22,7 +22,7 @@ test('order approval, partial receipts and ledger history',async({page})=>{
   await page.reload()
   page.on('dialog',d=>d.accept())
   await page.getByText('New purchase order',{exact:true}).click()
-  await page.getByLabel('Supplier',{exact:true}).selectOption({label:key})
+  await page.getByRole('combobox',{name:'Supplier'}).selectOption({label:key})
   await page.getByLabel('Invoice reference').fill(key)
   await page.getByText('Add '+key).click()
   await page.getByLabel('Order quantity').fill('10')
