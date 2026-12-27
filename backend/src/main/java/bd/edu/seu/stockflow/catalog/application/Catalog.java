@@ -92,11 +92,12 @@ public class Catalog {
         return db.queryForObject("select "+columns(actor)+" "+JOIN+" where w.is_default and v.id=?",Catalog::variant,id);
     }
 
-    public PageResponse<Variant> variants(Actor actor,Window page,String q,String barcode,Long warehouseId,
+    public PageResponse<Variant> variants(Actor actor,Window page,String q,String sku,String barcode,Long warehouseId,
                                           boolean availableOnly,Long categoryId,Long brandId) {
         var filters=new Queries(db).and("p.active and v.active").optional("p.category_id=?",categoryId)
             .optional("p.brand_id=?",brandId);
         if (warehouseId==null) filters.and("w.is_default"); else filters.and("i.warehouse_id=?",warehouseId);
+        if (sku!=null) filters.and("v.sku=?",code(sku));
         if (barcode!=null) filters.and("v.barcode=?",code(barcode));
         if (availableOnly) filters.and("i.on_hand>0");
         if (q!=null && !q.isBlank())
@@ -192,3 +193,4 @@ public class Catalog {
         return getVariant(actor,id);
     }
 }
+

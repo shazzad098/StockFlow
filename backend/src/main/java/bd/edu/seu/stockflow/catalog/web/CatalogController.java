@@ -81,11 +81,11 @@ public class CatalogController {
 
     @GetMapping("/variants")
     public PageResponse<Variant> find(@AuthenticationPrincipal Actor actor,@RequestParam(required=false) String q,
-            @RequestParam(required=false) String barcode,@RequestParam(required=false) Long warehouseId,
+            @RequestParam(required=false) String sku,@RequestParam(required=false) String barcode,@RequestParam(required=false) Long warehouseId,
             @RequestParam(required=false) Long brandId,@RequestParam(required=false) Long categoryId,
             @RequestParam(defaultValue="false") boolean availableOnly,@RequestParam(defaultValue="0") int page,
             @RequestParam(defaultValue="20") int size) {
-        return catalog.variants(actor,new Window(page,size),q,barcode,warehouseId,availableOnly,categoryId,brandId);
+        return catalog.variants(actor,new Window(page,size),q,sku,barcode,warehouseId,availableOnly,categoryId,brandId);
     }
 
     @PatchMapping("/variants/{id}") @PreAuthorize(MANAGE)
@@ -104,3 +104,4 @@ public class CatalogController {
         return images.read(id,actor.manages());
     }
 }
+

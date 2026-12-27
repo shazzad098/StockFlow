@@ -48,7 +48,9 @@ export function Pos({manage,actorId}:{manage:boolean;actorId:number}){
     if(!query.trim())return
     report('')
     try{
-      const page=await api<Page<Variant>>('/variants?q='+encodeURIComponent(query.trim()))
+      const value=encodeURIComponent(query.trim())
+      const match=await api<Page<Variant>>('/variants?sku='+value)
+      const page=match.items.length?match:await api<Page<Variant>>('/variants?q='+value)
       const exact=page.items.find(row=>[row.sku,row.barcode].includes(query.trim().toUpperCase()))
       if(exact)scan(exact)
       else{results(page.items);if(!page.items.length) report('No matching active variants.')}
@@ -167,3 +169,4 @@ export function Pos({manage,actorId}:{manage:boolean;actorId:number}){
     </dialog>
   </>
 }
+
