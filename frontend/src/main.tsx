@@ -1,6 +1,6 @@
 import {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CircleUserRound,LayoutDashboard,LogOut,ShoppingCart,Truck,UsersRound} from 'lucide-react'
+import {Box,CircleUserRound,LayoutDashboard,LogOut,ShoppingCart,Truck,UsersRound} from 'lucide-react'
 import {AppShell} from './shared/AppShell'
 import {Button} from './shared/ui/button'
 import {api,ApiFailure,forgetToken} from './shared/api'
@@ -8,9 +8,11 @@ import {SignIn} from './features/identity/SignIn'
 import {Accounts} from './features/identity/Accounts'
 import {Profile} from './features/identity/Profile'
 import {landing,type Staff} from './features/identity/model'
+import {Products} from './features/catalog/Products'
 import './styles.css'
 
 const routes=[
+  {path:'/products',name:'Products',cap:'products',icon:<Box/>},
   {path:'/dashboard',name:'Dashboard',cap:'dashboard',icon:<LayoutDashboard/>},
   {path:'/pos',name:'Point of sale',cap:'pos',icon:<ShoppingCart/>},
   {path:'/my-deliveries',name:'My deliveries',cap:'my-deliveries',icon:<Truck/>},
@@ -75,10 +77,12 @@ function App(){
     <Button variant="ghost" aria-label="Sign out" onClick={logout}><LogOut size={18}/><span className="hidden md:block">Sign out</span></Button>
   </div>}>
     {failed&&<p role="alert">Could not sign out. Check your connection and retry.</p>}
-    {route.cap==='profile'?<Profile user={user} change={setUser} logout={end}/>:
+    {route.cap==='products'?<Products manage={user.capabilities.includes('purchases')}/>: 
+    route.cap==='profile'?<Profile user={user} change={setUser} logout={end}/>:
       route.cap==='users'?<Accounts/>:
       <div className="panel"><h2>Welcome, {user.name}</h2><p className="my-3 text-muted">This module is under development.</p>
         <Button asChild variant="outline"><a href="/profile">View my profile</a></Button></div>}
   </AppShell>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
+

@@ -18,9 +18,9 @@ export async function api<T>(path:string,method='GET',body?:unknown,key?:string,
     headers[token.headerName]=token.token
   }
   if(key) headers['Idempotency-Key']=key
-  if(body!==undefined) headers['Content-Type']='application/json'
+  if(body!==undefined && !(body instanceof FormData)) headers['Content-Type']='application/json'
   const result=await fetch('/api/v1'+path,{
-    method,headers,body:JSON.stringify(body),credentials:'same-origin',cache:'no-store',
+    method,headers,body:body instanceof FormData?body:JSON.stringify(body),credentials:'same-origin',cache:'no-store',
   })
   if(!result.ok){
     const problem:Problem=await result.json().catch(()=>({
@@ -45,3 +45,4 @@ export function bdt(value:string){
   const [units,cents]=value.split('.')
   return 'BDT '+units!.replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+cents
 }
+
