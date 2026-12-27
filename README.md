@@ -127,3 +127,4 @@ V003 creates purchase orders, partial receipt tables and immutable movement hist
 The ledger participates in the caller's transaction. Lock every affected variant in ascending ID order, then every warehouse and variant pair before computing changes. Only the ledger updates the balance and writes movements. Inventory movement sources must belong to that inventory row. The test fixture uses a separate committed setup and a rolled-back opening before checking the actual opening.
 
 Run `./mvnw verify -Dit.test=LedgerIT` in backend to apply V003 from empty and from V002, try to mutate an existing movement, and compare the balances with the ledger sums.
+See [purchase API examples](docs/purchasing.md) for draft, approval and allocation rules.
