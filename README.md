@@ -112,3 +112,7 @@ Set STOCKFLOW_E2E_PASSWORD in the test terminal only to exercise all role checks
 Run `./infra/verify.ps1` in PowerShell 7 at the project root after configuring JAVA_HOME and the isolated database test route above. The server check runs Maven verify (including integration tests) and captures the Maven dependency tree. The client check starts with npm ci. It records installed versions, lint, types, unit tests, build and Chrome checks. Use `-Part server` or `-Part client` to run either independently. Set STOCKFLOW_E2E_PASSWORD only when the matching demo service is ready on loopback port 8080.
 
 Inspect the command transcripts in .tools/checks locally. The script stops on a nonzero exit. Only sanitized evidence belongs in docs/evidence. Review skipped browser tests separately from passes.
+
+V002 adds master data and warehouse balances. On each variant insert, a PostgreSQL trigger creates its zero balance in MAIN within the same transaction. There is no opening movement until stock is actually received or opened. Do not insert a second inventory row for that pair. If MAIN is missing, the insert fails instead of exposing an unstocked variant. Non-null SKU and barcode values must already be trimmed and uppercased. The data layer rejects invalid coordinate pairs and negative balances.
+
+`CatalogueMigrationIT` checks both fresh migration and an isolated V001 schema with existing staff upgraded to V002. Constraint failures use independent transactions. The test only uses synthetic contacts.
