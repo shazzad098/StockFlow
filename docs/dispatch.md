@@ -27,3 +27,19 @@ $headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
 $deliverySale = Invoke-StockFlowApi POST sales $cart
 $headers.Remove('Idempotency-Key')
 ```
+
+## Assignment and map scope
+
+A manager can select a pending stop and assign an enabled driver. The board uses the same paged results for markers and text, including unpinned stops in the list only. District matches the saved area. Day boundaries use Dhaka time. The dedicated map endpoints accept a west,south,east,north bounding box. Drivers can retrieve only their own active deliveries. The customer and supplier map layers are unavailable to drivers.
+
+```powershell
+$drivers = Invoke-StockFlowApi GET deliveries/drivers
+$stop = Invoke-StockFlowApi GET "deliveries/$($deliverySale.deliveryId)"
+Invoke-StockFlowApi GET 'deliveries?state=PENDING&district=North'
+Invoke-StockFlowApi GET 'map/customers?bbox=90,23,91,24'
+Invoke-StockFlowApi GET 'map/suppliers?bbox=90,23,91,24'
+Invoke-StockFlowApi GET 'map/deliveries?state=PENDING'
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+$assigned = Invoke-StockFlowApi PATCH "deliveries/$($stop.id)/status" @{version=$stop.version;state='ASSIGNED';driverId=$drivers[0].id}
+$headers.Remove('Idempotency-Key')
+```

@@ -96,7 +96,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-26 · P0 · Delivery creation**  
   Depends on SF-18, SF-25. Save address snapshot and approved manual fee atomically. Later address edits leave existing stops unchanged.
 
-- [ ] **SF-27 · P0 · Dispatch board**  
+- [x] **SF-27 · P0 · Dispatch board**  
   Depends on SF-25, SF-26. Filter authorized markers and list. Assign driver and block access from a second driver.
 
 ## Week 8 • Dispatch and reversals
@@ -234,3 +234,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 72c9b40 | SF-24 / backend mvnw.cmd verify -Dit.test=DurabilityIT | JDK 21 Windows PG 17.12 native | Persist invoice, stock, allocations and replay through PostgreSQL restart | New start time. Same snapshot, 460 paid, 8 remaining and replay passed | Pass | docs/evidence/SF-24.txt |
 | d131e15 | SF-25 / frontend npm run test:browser -- e2e/maps.spec.ts | Chrome, PG 17.12 demo | Denied location and failed tiles | Manual pin saved. Attribution, text fallback and stale update verified | Pass | docs/evidence/SF-25.txt |
 | d8a98d5 / 372c74a | SF-26 / backend mvnw.cmd verify -Dit.test=DeliverySaleIT | JDK 21 Windows PG 17.12 native | 983 sale with manual fee, immutable destination | DeliverySaleIT and lint/types passed. Replay single stop, 383 due | Pass | docs/evidence/SF-26.txt |
+| 3ba4fe7 | SF-27 / frontend npm run test:browser -- e2e/dispatch.spec.ts | Chrome, PG 17.12 demo | Map selection and assignment with tiles blocked. Second driver denied | Assigned via marker. Non-owner list and map empty, detail 404 and customer map 403. Authorized bbox filtered | Pass | docs/evidence/SF-27.txt |
