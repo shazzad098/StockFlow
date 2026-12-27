@@ -89,6 +89,22 @@ public class Directory {
         return saveAddress(actor,Partner.CUSTOMER,customer,address);
     }
 
+    public record Pin(@NotNull Long version,@Positive long addressId,BigDecimal latitude,BigDecimal longitude) {}
+
+    @Transactional
+    public Customer pin(Actor actor,long id,Pin pin) {
+        if(!actor.sells())throw Rejection.forbidden();
+        validatePin(pin.latitude(),pin.longitude());
+        lock(Partner.CUSTOMER,id,pin.version());
+        if(db.update("""
+            update customer_addresses set latitude=?,longitude=?,version=version+1,updated_at=now()
+            where id=? and customer_id=?
+            """,pin.latitude(),pin.longitude(),pin.addressId(),id)!=1)throw Rejection.missing();
+        if(db.update("update customers set version=version+1,updated_at=now() where id=? and active",id)!=1)
+            throw Rejection.missing();
+        return db.queryForObject("select "+customerColumns(actor)+" from customers where id=?",(r,n)->customer(actor,r),id);
+    }
+
     private Customer customer(Actor actor,ResultSet r) throws SQLException {
         long id=r.getLong("id");
         return new Customer(id,r.getLong("version"),r.getString("name"),r.getString("phone"),r.getString("email"),

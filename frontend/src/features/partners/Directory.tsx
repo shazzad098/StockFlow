@@ -3,6 +3,7 @@ import {Plus} from 'lucide-react'
 import {api,bdt,type Page} from '../../shared/api'
 import {message,Pager,useRead,MoneyField,QuantityField,decimal,text} from '../../shared/records'
 import {Button} from '../../shared/ui/button'
+import {MapPicker} from '../../shared/MapPicker'
 import type {Variant} from '../catalog/model'
 
 export type Address={id:number;label:string;address:string;area:string;city:string;landmark?:string;
@@ -82,6 +83,7 @@ function Editor({item,supplier,manage,close,save}:Mode&{item?:Partner;close:()=>
 }
 
 export function Directory({supplier,manage}:Mode){
+  const [pin,move]=useState<number>()
   const [editing,edit]=useState<Partner|null>()
   const [query,search]=useState('')
   const [revision,refresh]=useState(0)
@@ -102,7 +104,18 @@ export function Directory({supplier,manage}:Mode){
         <p className="text-muted">{[person.contact,person.phone,person.email].filter(Boolean).join(' · ')}</p>
         {supplier?<p>{person.variantIds?.length} linked SKUs · {person.leadDays} lead days</p>:
           <p>{person.type} {person.creditLimit&&' · Credit limit '+bdt(person.creditLimit)}</p>}
-        {person.addresses.map(a=><p key={a.id} className="text-sm"><strong>{a.label}</strong> · {a.address}, {a.area}, {a.city}</p>)}
+        {person.addresses.map(a=><section key={a.id} className="space-y-2 border-t border-line py-2 text-sm">
+          <p><strong>{a.label}</strong> · {a.address}, {a.area}, {a.city} {a.landmark}</p>
+          <p>{a.latitude!=null&&a.longitude!=null?a.latitude+', '+a.longitude:'No pin · Manual dispatch'}</p>
+          <Button variant="ghost" onClick={()=>move(pin===a.id?undefined:a.id)}>{pin===a.id?'Close location':'Edit location'}</Button>
+          {pin===a.id&&<MapPicker initial={a.latitude!=null&&a.longitude!=null?{latitude:a.latitude,longitude:a.longitude}:undefined}
+            onSave={async point=>{
+              const location=point??{latitude:null,longitude:null}
+              if(supplier)await api('/suppliers/'+person.id,'PATCH',{version:person.version,addresses:[{...a,...location}]})
+              else await api('/customers/'+person.id+'/location','PUT',{addressId:a.id,version:person.version,...location})
+              move(undefined);refresh(n=>n+1)
+            }}/>}
+        </section>)}
         <Button variant="outline" onClick={()=>{edit(person);window.scrollTo(0,0)}}>Edit</Button>
       </article>)}
     </div>

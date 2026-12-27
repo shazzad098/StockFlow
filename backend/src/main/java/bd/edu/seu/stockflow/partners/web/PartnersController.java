@@ -37,6 +37,11 @@ public class PartnersController {
         return directory.customer(actor,id,body);
     }
 
+    @PutMapping("/customers/{id}/location")
+    public Customer pin(@AuthenticationPrincipal Actor actor,@PathVariable long id,@Valid @RequestBody Pin body) {
+        return directory.pin(actor,id,body);
+    }
+
     @PostMapping("/customers/{id}/addresses")
     public ResponseEntity<Map<String,Long>> address(@AuthenticationPrincipal Actor actor,@PathVariable long id,
                                                    @Valid @RequestBody Address body){
