@@ -134,3 +134,11 @@ See [purchase API examples](docs/purchasing.md) for draft, approval and allocati
 V004 adds sales, immutable invoice snapshots, settlement targets and delivery snapshots. V005 adds the request key, audit log and outbox. No worker may observe an event until the business transaction commits. The claim service requires an existing transaction and a typed, normalized command. Each caller must authorize the operation first and supply a current authorization check for replay. Keys are scoped by actor and operation including any target ID. The saved response excludes provider references, addresses and credentials.
 
 Run `./mvnw verify -Dit.test=IntentsIT` from backend for the V003 to V004 to V005 path. The rollback fixture writes an audit row and event, throws before returning and checks all three tables outside the failed transaction. A subsequent claim must succeed. A changed payload or withdrawn permission must prevent replay.
+
+## Checkout pricing
+
+The classroom rate starts at zero. The pricing test uses 5 percent. VAT is calculated on the discounted basket and apportioned to its lines, with the final eligible line absorbing rounding differences. Purchase charges and invoice discounts use the same residual rule. Equal-discount duplicate lines combine their quantities and discount amounts. Incompatible line discounts require correction.
+
+The documents do not specify a cashier discount ceiling. The current policy restricts nonzero manual discounts to managers and administrators. The BDT 983 example therefore uses a manager, a named buyer and an approved delivery. Sales without a named customer require full payment.
+
+Use `./mvnw test` in backend to check the BDT fixture, the exact credit boundary and a one-cent excess, overpayment, negative values, unsupported discounts, quantity overflow and deterministic allocation.
