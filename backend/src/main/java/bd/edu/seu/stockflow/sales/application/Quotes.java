@@ -78,8 +78,14 @@ public class Quotes {
                Timestamp.from(clock.instant())).stream().findFirst().orElseThrow(
                     ()->new Rejection(422,"QUOTE_EXPIRED","Request a new delivery quote."));
         }
-        var quote=Pricing.price(cart,products,rate,fee,customer.outstanding(),customer.limit(),actor.manages());
+        
         String fingerprint=intents.hash(List.of(versions,rate,fee,products.values().stream().map(Product::price).toList()));
+        if(posting && cart.previewId()!=null && db.queryForList("""
+            select id from sale_previews where actor_id=? and reference=? and expires_at>?
+                and price_snapshot->>'fingerprint'=?
+            """,actor.id(),cart.previewId(),Timestamp.from(clock.instant()),fingerprint).isEmpty())
+            throw new Rejection(409,"PRICE_CHANGED","Review current prices before confirming.");
+        var quote=Pricing.price(cart,products,rate,fee,customer.outstanding(),customer.limit(),actor.manages());
         return new Rated(quote,fingerprint,rate);
     }
 
@@ -87,6 +93,8 @@ public class Quotes {
     public Preview preview(Actor actor,Cart body) {
         if(!actor.sells())throw Rejection.forbidden();
         var cart=Pricing.normalize(body);
+        if(body.paid()==null)cart=new Cart(cart.customerId(),cart.warehouseId(),cart.items(),cart.invoiceDiscount(),
+                cart.deliveryQuoteId(),cart.method(),null,cart.providerRef(),null,cart.tier());
         long warehouse=ledger.warehouse(cart.warehouseId());
         var customer=buyer(cart,false);
         var rated=rate(actor,cart,customer,warehouse,false);

@@ -79,7 +79,7 @@ public final class Pricing {
                     item.lineDiscount(),Money.format(shares.get(i)),Money.format(taxable.get(i)),Money.format(taxes.get(i))));
         }
         var total=net.add(tax).add(fee);
-        var paid=Money.payable(cart.paid());
+        var paid=cart.paid()==null?total:Money.payable(cart.paid());
         var due=total.subtract(paid);
         if(due.signum()<0 || total.precision()>18)throw Rejection.invalid();
         if(due.signum()>0 && (cart.customerId()==null || open.add(due).compareTo(limit)>0))

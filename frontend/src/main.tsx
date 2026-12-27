@@ -12,9 +12,12 @@ import {Products} from './features/catalog/Products'
 import {Directory} from './features/partners/Directory'
 import {Purchases} from './features/purchasing/Purchases'
 import {Inventory} from './features/purchasing/Inventory'
+import {Pos} from './features/sales/Pos'
+import {InvoicePreview,Sales} from './features/sales/Sales'
 import './styles.css'
 
 const routes=[
+  {path:'/sales',name:'Sales',cap:'sales',icon:<ShoppingCart/>},
   {path:'/inventory',name:'Inventory',cap:'inventory',icon:<Box/>},
   {path:'/purchases',name:'Purchase orders',cap:'purchases',icon:<Truck/>},
   {path:'/customers',name:'Customers',cap:'customers',icon:<UsersRound/>},
@@ -27,6 +30,7 @@ const routes=[
   {path:'/profile',name:'My profile',cap:'profile',icon:<CircleUserRound/>},
 ]
 const permitted=(user:Staff)=>routes.filter(route=>user.capabilities.includes(route.cap))
+const basePath=(path:string)=>/^\/sales\/\d+$/.test(path)?'/sales':path
 const requested=location.pathname
 function clear(){
   forgetToken()
@@ -38,7 +42,7 @@ function App(){
   const [failed,setFailed]=useState(false)
   function end(){clear();setUser(null);setFailed(false)}
   function enter(person:Staff,path:string){
-    history.replaceState(null,'',permitted(person).some(r=>r.path===path)?path:landing(person))
+    history.replaceState(null,'',permitted(person).some(r=>r.path===basePath(path))?path:landing(person))
     setUser(person)
   }
   useEffect(()=>{
@@ -74,7 +78,7 @@ function App(){
   if(user===undefined)return <p className="p-8" role="status">Checking session…</p>
   if(!user)return <SignIn onLogin={async(login,password)=>enter(await api('/sessions','POST',{login,password}),requested)}/>
   const links=permitted(user)
-  const route=links.find(link=>link.path===location.pathname)!
+  const route=links.find(link=>link.path===basePath(location.pathname))!
   async function logout(){
     try{await api('/sessions/current','DELETE');end()}
     catch(error){if(!(error instanceof ApiFailure&&error.problem.status===401))setFailed(true)}
@@ -87,6 +91,8 @@ function App(){
         {['customers','suppliers'].includes(route.cap)?<Directory supplier={route.cap==='suppliers'} manage={user.capabilities.includes('purchases')}/>:
     route.cap==='inventory'?<Inventory/>:
     route.cap==='purchases'?<Purchases/>:
+    route.cap==='pos'?<Pos actorId={user.id} manage={user.capabilities.includes('purchases')}/>:
+    route.cap==='sales'?(location.pathname==='/sales'?<Sales/>:<InvoicePreview id={location.pathname.slice(7)}/>):
     route.cap==='products'?<Products manage={user.capabilities.includes('purchases')}/>:
     route.cap==='profile'?<Profile user={user} change={setUser} logout={end}/>:
       route.cap==='users'?<Accounts/>:
