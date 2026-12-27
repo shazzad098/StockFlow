@@ -150,7 +150,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-42 · P0 · Performance**  
   Depends on SF-41. Use 1,000 variants and 10,000 sales. Record p95, errors, machine and revision for 200 requests with ten clients per scenario.
 
-- [ ] **SF-43 · P0 · Submission**  
+- [x] **SF-43 · P0 · Submission**  
   Depends on SF-41, SF-42. Package README, migrations, ERD, OpenAPI, fixtures, tests and demo. Mark optional scope implemented, partial or deferred.
 
 ## PRD traceability
@@ -238,3 +238,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 0c2e7c1 | SF-28 / backend mvnw.cmd verify -Dit.test=DispatchIT | JDK 21 Windows PG 17.12 native | Active pickup, failure, reassignment and phone completion without stock effects | 8 events, stock 9, no additional movement. Chrome passed at 360 px, post-close detail 404 | Pass | docs/evidence/SF-28.txt |
 | d333968 / aeca26d / e673ffd | SF-41 / docs/release.md full procedure | JDK 21 Windows native PG 17.12 Chrome | P0 gate, restore, Flyway, three SQL checks and bundled UI | 4 Java unit, 31 integration, 3 client unit and 16 packaged browser checks passed. Zero reconciliation differences | Pass | docs/evidence/SF-41.txt |
 | 1631c00 / 1816b15 | SF-42 / mvnw.cmd verify -Dit.test=CheckoutBenchmark | Windows 10 i5-5200U, JDK 21, PG 17.12 | 1k variants 10k sales. 200 requests per scenario and 10 clients. p95 under 500/2000 ms | Search 143.716 ms and checkout 421.185 ms p95, zero errors. Stock 9800. 16 Chrome checks passed | Pass | docs/evidence/SF-42.txt |
+| 0e16fbf | SF-43 / docs/evidence/SF-43.txt procedure | Windows Chrome, JDK 21, PG 17.12 | Seeded jar, source, ERD, API, walkthrough, status and evidence | Archive and jar verified. 45.92 s video decoded at three positions. One 983 invoice, 383 due, 6 remaining | Pass | docs/evidence/SF-43.txt |

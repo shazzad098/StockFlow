@@ -1,0 +1,18 @@
+Windows 10, PowerShell 7, Chrome, JDK 21 and native PostgreSQL 17.12
+backend mvnw.cmd -ntp -B package
+infra/classroom.ps1 -WaitForStopFile
+frontend node walkthrough.mjs
+frontend node verify-walkthrough.mjs
+node docs/check-foundation.mjs
+infra/package.ps1
+New demo database with OSA-018 opening 10 at BDT 160 and illustrative VAT 5%.
+First recording attempt tried to read a response body after navigation. Rerun verified replay header and destination ID on a fresh demo.
+OpenAPI generated from the packaged server with 40 paths, 51 operations and no test probe.
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Classroom checkout, replay, assignment, failure, stock, rescheduling and dashboard verified.
+Chrome playback { width: 1440, height: 960, duration: 45.92 }
+Three seek positions decoded. Sale and stock evidence matched.
+Revision 0e16fbff305385ec2789ba2b29c216116a0b5da4. Verified 296 entries, V001 through V005 and jar digest.
+Jar SHA256 10C094B035C4C8CABA2AB5FACD4E28CF964E81896E82B9BC18082F9DB3208AF4
+Final submission replaces the candidate archive with the same verified jar plus this evidence and the completed task entry.
