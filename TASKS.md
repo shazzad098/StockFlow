@@ -1,0 +1,210 @@
+# StockFlow | Implementation backlog and acceptance plan
+
+Start at SF-01. All tasks are initially unchecked. P0 is the semester commitment. P1 follows a stable core. P2 is an independent extension backlog. Optional weeks are earliest review windows, not a commitment to finish all extensions in week 9.
+
+Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture](ARCHITECTURE.md), [database](DATABASE.md) and [API](API.md). Record the revision, test command, result and evidence location before checking a task. If time is short, preserve SF-41 through SF-43 and defer optional work.
+
+## Week 1 • Foundation
+
+- [ ] **SF-01 · P0 · Foundation**  
+  Depends on no prior task. Document scope, four roles, second driver, OSA-018 and BDT 983 fixtures. Record design decisions and ERD.
+
+- [ ] **SF-02 · P0 · Initialize backend**  
+  Depends on SF-01. Create Java 21 Maven wrapper, Spring dependencies, test and integration phases. Verify context startup.
+
+- [ ] **SF-03 · P0 · Initialize client**  
+  Depends on SF-01. Create strict React TypeScript app, UI tokens, lockfile, lint, typecheck, test:ci, build and dev scripts. Render shell.
+
+- [ ] **SF-04 · P0 · Prepare PostgreSQL**  
+  Depends on SF-02. Add infra/compose.yaml, isolated test profile and Testcontainers. Verify two independent connections.
+
+- [ ] **SF-05 · P0 · HTTP conventions**  
+  Depends on SF-02, SF-03. Implement error DTOs, validation, pagination, correlation IDs and OpenAPI. Test malformed requests.
+
+## Week 2 • Access control
+
+- [ ] **SF-06 · P0 · Identity migration**  
+  Depends on SF-04. Apply V001 and seed roles. Verify normalized login uniqueness and one default warehouse.
+
+- [ ] **SF-07 · P0 · Sessions and access**  
+  Depends on SF-05, SF-06. Implement login, logout, CSRF, profile, staff administration and suspension. Pass revoked-session checks.
+
+- [ ] **SF-08 · P0 · Role navigation**  
+  Depends on SF-07. Test each landing route, logout cleanup, direct links, keyboard focus and mobile shell.
+
+- [ ] **SF-09 · P0 · Automated checks**  
+  Depends on SF-04, SF-05. Run Maven verify, frontend checks and migrations in isolation. Retain logs and dependency versions.
+
+## Week 3 • Catalogue and partners
+
+- [ ] **SF-10 · P0 · Catalogue migration**  
+  Depends on SF-06, SF-07. Apply V002. Verify SKU and barcode uniqueness, address coordinate pairs and one inventory row per variant.
+
+- [ ] **SF-11 · P0 · Catalogue screens and API**  
+  Depends on SF-08, SF-10. Create 5 W, 12 W and 18 W variants. Verify search, edit, archive and cost filtering.
+
+- [ ] **SF-12 · P0 · Trading partners**  
+  Depends on SF-08, SF-10. Save supplier SKUs, customer credit and two addresses. Reject unauthorized limit changes.
+
+## Week 4 • Receiving and inventory
+
+- [ ] **SF-13 · P0 · Stock ledger**  
+  Depends on SF-10. Apply V003. Build movement writer and ordered locks. Prove opening stock equals ledger sum.
+
+- [ ] **SF-14 · P0 · Purchase orders**  
+  Depends on SF-11, SF-12, SF-13. Approve draft, check supplier invoice uniqueness and freight shares. Approval cannot change stock.
+
+- [ ] **SF-15 · P0 · Atomic write infrastructure**  
+  Depends on SF-13. Apply V004 and V005. Build request claims, invoice constraints, audit and outbox. Rollback releases claim.
+
+- [ ] **SF-16 · P0 · Partial receiving**  
+  Depends on SF-14, SF-15. Receive 6 then 4 with replay. Verify weighted cost, payable and no over-receipt.
+
+## Week 5 • Checkout correctness
+
+- [ ] **SF-17 · P0 · Pricing service**  
+  Depends on SF-11, SF-15. Test discounts, VAT, credit, rounding residuals and BDT 983 total. Reject invalid quantities.
+
+- [ ] **SF-18 · P0 · Atomic checkout**  
+  Depends on SF-12, SF-15, SF-17. Persist sale, lines, invoice, payments, ledger and event together. Force failure after invoice insertion.
+
+- [ ] **SF-19 · P0 · Concurrency suite**  
+  Depends on SF-18. Race 8 and 7 against 10 fifty times. Verify exactly one invoice per race. Also race duplicate keys.
+
+- [ ] **SF-20 · P0 · POS screen**  
+  Depends on SF-08, SF-17, SF-18. Keyboard search, preview, confirm and pending retry. Preserve cart after shortage and replay a lost response.
+
+## Week 6 • Documents and settlement
+
+- [ ] **SF-21 · P0 · Invoice renderer**  
+  Depends on SF-18. Render committed snapshots with outbox. Verify retries and unchanged reprint after price edit.
+
+- [ ] **SF-22 · P0 · Payments**  
+  Depends on SF-16, SF-18. Record cash, bank, bKash and Nagad. Collect 383 once and reject overpayment or duplicate references.
+
+- [ ] **SF-23 · P0 · Dashboard**  
+  Depends on SF-16, SF-20, SF-22. Reconcile purchases, balances, counts, net sales and low stock. Debt collection must not change revenue.
+
+- [ ] **SF-24 · P0 · Durability**  
+  Depends on SF-19, SF-21, SF-22. Restart persistent test database and verify original invoice, movements and payment allocations.
+
+## Week 7 • Location capture
+
+- [ ] **SF-25 · P0 · Location picker**  
+  Depends on SF-12, SF-20. Save a manual pin. Test denied geolocation, tile outage, text list and attribution.
+
+- [ ] **SF-26 · P0 · Delivery creation**  
+  Depends on SF-18, SF-25. Save address snapshot and approved manual fee atomically. Later address edits leave existing stops unchanged.
+
+- [ ] **SF-27 · P0 · Dispatch board**  
+  Depends on SF-25, SF-26. Filter authorized markers and list. Assign driver and block access from a second driver.
+
+## Week 8 • Dispatch and reversals
+
+- [ ] **SF-28 · P0 · Delivery states**  
+  Depends on SF-27. Test pickup, completion, failure and rescheduling. Failed delivery leaves stock untouched. Clear closed stops.
+
+- [ ] **SF-29 · P1 · Returns and counts**  
+  Depends on SF-22, SF-28. Apply V006. Test inspection, over-return, refund, debt reduction, closing a failed delivery and stale count refusal.
+
+- [ ] **SF-30 · P1 · Distance quotes**  
+  Depends on SF-26, SF-29. Test boundaries 2, 5, 5.001, 10 and 20 km. Require approval beyond range. Invalidate changed addresses.
+
+- [ ] **SF-31 · P1 · Account controls**  
+  Depends on SF-07, SF-29. Verify reset expiry, single-use token, role history and redacted audit.
+
+## Week 9 • Optional increments
+
+- [ ] **SF-32 · P1 · Finance**  
+  Depends on SF-23, SF-29. Approve expenses and show partner statements, cashbook and due dates. Prove 220 operating result.
+
+- [ ] **SF-33 · P1 · Imports and documents**  
+  Depends on SF-11, SF-21, SF-29. Validate CSV preview, barcode labels, payment receipts, purchase invoices and challans. Reject partial invalid imports.
+
+- [ ] **SF-34 · P1 · Reports**  
+  Depends on SF-23, SF-32. Add trends, rankings, supplier performance, valuation and exports. Compare against SQL totals.
+
+- [ ] **SF-35 · P1 · Stock intelligence**  
+  Depends on SF-16, SF-29. Add threshold alerts, overdue scheduler and reorder explanation. Verify 35 suggested units and deduplication.
+
+- [ ] **SF-36 · P2 · Warehouse extension**  
+  Depends on SF-29. Apply V007. Transfer five units with equal opposite entries. Verify destination cost and rollback.
+
+- [ ] **SF-37 · P2 · Location extensions**  
+  Depends on SF-30, SF-36. Nearby suppliers, route fallback and optional tracking. Test access cutoff and 24-hour purge.
+
+- [ ] **SF-38 · P2 · Heatmap**  
+  Depends on SF-34, SF-36. Reconcile suppressed, visible and unmapped totals after returns and address edits.
+
+- [ ] **SF-39 · P2 · Forecast experiment**  
+  Depends on SF-35, SF-36. Use 12 complete weeks and four held-out predictions. Verify sample mean 13, weighted 14 and no leakage.
+
+- [ ] **SF-40 · P2 · Optional communication**  
+  Depends on SF-21, SF-35, SF-36. Test loyalty reversals, QR redaction, queued mail and WebSocket fallback independently.
+
+## Week 10 • Release and viva
+
+- [ ] **SF-41 · P0 · Release gate**  
+  Depends on SF-09, SF-23, SF-24, SF-28. Run P0 permissions, concurrency, rollback, replay, restore, map and UI checks. Capture evidence.
+
+- [ ] **SF-42 · P0 · Performance**  
+  Depends on SF-41. Use 1,000 variants and 10,000 sales. Record p95, errors, machine and revision for 200 requests with ten clients per scenario.
+
+- [ ] **SF-43 · P0 · Submission**  
+  Depends on SF-41, SF-42. Package README, migrations, ERD, OpenAPI, fixtures, tests and demo. Mark optional scope implemented, partial or deferred.
+
+## PRD traceability
+
+| Requirement | Area | Implementation tasks |
+|---|---|---|
+| FR-01 | Identity and sessions | SF-06, SF-07, SF-08, SF-31 |
+| FR-02 | Products and variants | SF-10, SF-11, SF-33 |
+| FR-03 | Trading partners | SF-12, SF-34, SF-40 |
+| FR-04 | Purchase orders and receipts | SF-14, SF-16 |
+| FR-05 | Perpetual stock ledger | SF-13, SF-29, SF-36 |
+| FR-06 | Point of sale | SF-17, SF-18, SF-20 |
+| FR-07 | Invoice documents | SF-21, SF-33 |
+| FR-08 | Settlements and credit | SF-22, SF-32 |
+| FR-09 | Returns and refunds | SF-29 |
+| FR-10 | Costs and expenses | SF-32 |
+| FR-11 | Location capture | SF-25, SF-27 |
+| FR-12 | Delivery lifecycle | SF-26, SF-27, SF-28, SF-29 |
+| FR-13 | Quotes and routing | SF-30, SF-37 |
+| FR-14 | Dashboard and reports | SF-23, SF-34 |
+| FR-15 | Alerts and scheduled tasks | SF-35, SF-40 |
+| FR-16 | Audit and verification | SF-15, SF-31, SF-40 |
+| FR-17 | Reorder suggestions | SF-35 |
+| FR-18 | Demand forecasting | SF-39 |
+| FR-19 | Sales heatmap | SF-38 |
+| FR-20 | Checkout transaction | SF-15, SF-18, SF-19, SF-24 |
+
+## PRD test register
+
+| Test | Fixture and expected result |
+|---|---|
+|T01 • FR-01|Suspend an active cashier. A protected call fails on the next request. A driver cannot fetch another driver's delivery or financial fields.|
+|T02 • FR-02–04|Reject duplicate SKUs. Receive 6 then 4 against an order of 10. Replay one receipt. Only 10 units are added and the supplier ledger agrees.|
+|T03 • FR-05–07, 20|Force an exception after invoice insertion in a two-line sale. From a new session verify unchanged stock, no new movements, sale, payment, invoice or outbox event.|
+|T04 • FR-20|Start independent transactions together for 8 and 7 of 10 units. Repeat 50 times with reset fixtures. Each run produces one invoice and 2 or 3 remaining units.|
+|T05 • FR-06–08|Replay checkout after a lost response. Verify the same invoice. Change the payload under the same key and expect 409. Restart the database and verify the original sale persists.|
+|T06 • FR-08–10|Use the BDT 983 example. Verify due 383 and product margin 220. Return one resalable unit and reject returns beyond the remaining quantity. Verify debt before cash refund.|
+|T07 • FR-11–13|Deny geolocation, save a manual pin and simulate tile failure. Check 5 km and 5.001 km rates. Failed delivery alone creates no stock movement.|
+|T08 • FR-14–16|Compare totals across PDF, CSV and dashboard. Cross the stock threshold twice without restocking. Expect one active low alert and a readable change history.|
+|T09 • FR-17–19|Verify 35 suggested units, weighted prediction 14 and unchanged historical area after an address edit. Reconcile suppressed groups with the total.|
+|T10 • Extensions|Transfer five units between warehouses with no net change. Stop tracking at delivery. Test QR privacy, loyalty reversal and a failed routing provider.|
+
+For mixed-priority tests report each assertion independently. Passing the dispatch fallback portion of T07 does not count as passing distance quotes. A deferred extension must remain visible as deferred.
+
+## Release gates and viva
+
+1. From a clean checkout, run the documented build, create an empty isolated database, apply migrations and seed fictional users. No secrets or live customer data should be needed.
+2. Verify P0 tests and all implemented optional paths. For each failure record expected and observed values, owner and retest status. Include failed runs in the evidence.
+3. Measure search and checkout separately with 200 requests each and ten clients. Targets are below 500 ms and 2 seconds respectively at p95. List failed requests separately and state whether PDF generation was excluded.
+4. Restore from backup to a separate database and run the three checks in DATABASE.md. Open an older invoice and compare its snapshot.
+5. Rehearse a ten-minute viva. Spend two minutes each on receiving, checkout and replay, rollback and concurrency, map and driver restrictions, then reports and limitations. Demonstrate only features that actually work.
+
+### Evidence template
+
+| Revision | Task and test | Environment | Expected | Observed | Result | Evidence path |
+|---|---|---|---|---|---|---|
+| Pending | SF-19 / T04 | PostgreSQL test profile | One committed sale per race | Not run | Pending | To be recorded |
