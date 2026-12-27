@@ -40,7 +40,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-10 · P0 · Catalogue migration**  
   Depends on SF-06, SF-07. Apply V002. Verify SKU and barcode uniqueness, address coordinate pairs and one inventory row per variant.
 
-- [ ] **SF-11 · P0 · Catalogue screens and API**  
+- [x] **SF-11 · P0 · Catalogue screens and API**  
   Depends on SF-08, SF-10. Create 5 W, 12 W and 18 W variants. Verify search, edit, archive and cost filtering.
 
 - [ ] **SF-12 · P0 · Trading partners**  
@@ -218,3 +218,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 265a5a6 | SF-08 / frontend npm run test:browser with demo env | Chrome, demo PG 17.12 | 4 landings, direct links, logout, focus | 5 demo + 4 simulated responsive browser tests, 3 unit tests, lint, types and build passed | Pass | docs/evidence/SF-08.txt |
 | b7ef98f | SF-09 / infra/verify.ps1 -Part server and -Part client | Windows JDK 21, native PG 17.12, Node 26, Chrome | Isolated full build + migration | 1 unit, 8 IT, 3 UI units, 9 browser tests passed. ESLint deprecation warning | Pass | docs/evidence/SF-09/ |
 | c908ecb | SF-10 / backend mvnw.cmd verify -Dit.test=CatalogueMigrationIT | JDK 21 Windows PG 17.12 native | Fresh V002 and V001 upgrade, invalid codes and pins | Both integration tests passed, one zero balance per variant | Pass | docs/evidence/SF-10.txt |
+| e1eb72b / 43ac779 | SF-11 / backend mvnw.cmd verify -Dit.test=CatalogIT | JDK 21 Windows PG 17.12 native | Three variants, search, edit, archive, no cashier costs | CatalogIT and all 10 Chrome checks passed. Images not browser-tested | Pass | docs/evidence/SF-11.txt |

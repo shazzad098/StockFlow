@@ -116,3 +116,5 @@ Inspect the command transcripts in .tools/checks locally. The script stops on a 
 V002 adds master data and warehouse balances. On each variant insert, a PostgreSQL trigger creates its zero balance in MAIN within the same transaction. There is no opening movement until stock is actually received or opened. Do not insert a second inventory row for that pair. If MAIN is missing, the insert fails instead of exposing an unstocked variant. Non-null SKU and barcode values must already be trimmed and uppercased. The data layer rejects invalid coordinate pairs and negative balances.
 
 `CatalogueMigrationIT` checks both fresh migration and an isolated V001 schema with existing staff upgraded to V002. Constraint failures use independent transactions. The test only uses synthetic contacts.
+
+See [catalogue API examples](docs/catalogue.md) for product creation, variant changes, images and archive.

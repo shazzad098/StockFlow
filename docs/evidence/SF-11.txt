@@ -1,0 +1,73 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.208 s -- in bd.edu.seu.stockflow.ClockTest
+2026-12-27T22:52:21.151+06:00  INFO 13056 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:64234/stockflow_test (PostgreSQL 17.12)
+2026-12-27T22:52:22.113+06:00  INFO 13056 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v002 (execution time 00:00.487s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 33.38 s -- in bd.edu.seu.stockflow.CatalogIT
+[INFO] BUILD SUCCESS
+[INFO] Total time:  53.684 s
+
+> stockflow@0.1.0 lint
+> eslint src --max-warnings 0
+
+
+> stockflow@0.1.0 typecheck
+> tsc --noEmit
+
+
+> stockflow@0.1.0 test:ci
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.12 D:/Projects/Advanced Java Project/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  22:53:40
+   Duration  2.71s (transform 462ms, setup 0ms, import 1.00s, tests 284ms, environment 1ms)
+
+
+> stockflow@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1688 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    0.45 kB │ gzip:  0.31 kB
+dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2           10.30 kB
+dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2            11.33 kB
+dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2             18.78 kB
+dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2                18.91 kB
+dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2         25.99 kB
+dist/assets/noto-sans-bengali-bengali-400-normal-BFibWJDZ.woff2   44.35 kB
+dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2                48.37 kB
+dist/assets/noto-sans-bengali-bengali-400-normal-BymQv2v6.woff    54.27 kB
+dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2            85.16 kB
+dist/assets/index-CRyX3y8a.css                                    18.18 kB │ gzip:  4.64 kB
+dist/assets/index-CJPUAC8K.js                                    286.78 kB │ gzip: 89.59 kB
+✓ built in 7.18s
+
+> stockflow@0.1.0 test:browser
+> playwright test
+
+[WebServer] (node:5408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 10 tests using 1 worker
+
+(node:12060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/10] e2e\products.spec.ts:10:1 › catalogue pricing, cashier privacy and archive
+[2/10] e2e\shell.spec.ts:20:5 › demo API › owner landing, deep links and logout
+[3/10] e2e\shell.spec.ts:20:5 › demo API › lead landing, deep links and logout
+[4/10] e2e\shell.spec.ts:20:5 › demo API › till-a landing, deep links and logout
+[5/10] e2e\shell.spec.ts:20:5 › demo API › rider-a landing, deep links and logout
+[6/10] e2e\shell.spec.ts:35:3 › demo API › rejects incorrect password without losing login
+[7/10] e2e\shell.spec.ts:45:3 › shell at 360
+[8/10] e2e\shell.spec.ts:45:3 › shell at 768
+[9/10] e2e\shell.spec.ts:45:3 › shell at 1280
+[10/10] e2e\shell.spec.ts:45:3 › shell at 1440
+  10 passed (28.7s)
