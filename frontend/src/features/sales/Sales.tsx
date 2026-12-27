@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect,useState} from 'react'
 import {bdt,type Page} from '../../shared/api'
 import {Pager,useRead} from '../../shared/records'
 import {Button} from '../../shared/ui/button'
@@ -12,6 +12,35 @@ export function Summary({quote}:{quote:Quote}){
         <dt>{name}</dt><dd>{bdt(amount)}</dd>
       </div>)}
   </dl>
+}
+function PrintInvoice({sale}:{sale:Sale}){
+  const [url,ready]=useState('')
+  const [failure,fail]=useState(false)
+  const [attempt,again]=useState(0)
+  useEffect(()=>{
+    let active=true
+    let resource=''
+    let timer:number|undefined
+    async function poll(){
+      try{
+        const reply=await fetch('/api/v1/invoices/'+sale.invoiceId+'/pdf',{cache:'no-store',headers:{'X-Request-Id':crypto.randomUUID()}})
+        if(!active)return
+        if(reply.status===401){window.dispatchEvent(new Event('session-ended'));return}
+        if(reply.status===202){
+          timer=window.setTimeout(poll,1000*Number(reply.headers.get('Retry-After')||2))
+          return
+        }
+        if(!reply.ok||!reply.headers.get('Content-Type')?.includes('application/pdf'))throw Error()
+        const blob=await reply.blob()
+        if(active){resource=URL.createObjectURL(blob);ready(resource)}
+      }catch{if(active)fail(true)}
+    }
+    void poll()
+    return ()=>{active=false;window.clearTimeout(timer);if(resource)URL.revokeObjectURL(resource)}
+  },[sale.invoiceId,attempt])
+  if(failure)return <p role="alert">Invoice unavailable. <Button variant="outline" onClick={()=>{fail(false);again(n=>n+1)}}>Retry PDF</Button></p>
+  if(!url)return <p role="status">Sale saved. Preparing invoice.</p>
+  return <Button asChild variant="outline"><a href={url} target="_blank" rel="noopener">Print invoice</a></Button>
 }
 export function InvoicePreview({id}:{id:string}){
   const {data:sale,error}=useRead<Sale>('/sales/'+id)
@@ -27,8 +56,7 @@ export function InvoicePreview({id}:{id:string}){
     </div>)}
     <Summary quote={sale.snapshot.quote}/>
     <p>Outstanding now · {bdt(sale.due)}</p>
-    {sale.pdfStatus==='PENDING'?<p role="status">Sale saved. Preparing invoice.</p>:
-      <Button asChild variant="outline"><a href={'/api/v1/invoices/'+sale.invoiceId+'/pdf'}>Print invoice</a></Button>}
+    <PrintInvoice sale={sale}/>
   </article>
 }
 export function Sales(){
