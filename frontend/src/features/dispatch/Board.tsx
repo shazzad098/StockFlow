@@ -85,6 +85,12 @@ export function Board({manage}:{manage:boolean}){
   const [visible,show]=useState(false)
   const [notice,say]=useState('')
   const [busy,wait]=useState(false)
+  useEffect(()=>{
+    if(manage)return
+    const reload=()=>{select(undefined);refresh(n=>n+1)}
+    window.addEventListener('focus',reload)
+    return ()=>window.removeEventListener('focus',reload)
+  },[manage])
   const path=layer==='deliveries'?'/deliveries':'/map/'+layer
   const {data,error}=useRead<Page<Stop>>(path+'?page='+page+'&'+filters,revision)
   async function change(row:Stop,state:string,driverId?:number,reason?:string){
@@ -118,6 +124,24 @@ export function Board({manage}:{manage:boolean}){
               {row.phone&&<Button variant="outline" asChild><a href={'tel:'+row.phone}>Call {row.phone}</a></Button>}
               {pinned(row)&&<Button variant="outline" asChild><a target="_blank" rel="noreferrer" href={'https://www.google.com/maps/dir/?api=1&destination='+row.latitude+','+row.longitude}>Directions</a></Button>}
             </div>
+            {manage&&row.state==='FAILED'&&<>
+              <p>A failed delivery leaves inventory unchanged.</p>
+              <Button disabled={busy} onClick={()=>change(row,'PENDING')}>Reschedule</Button>
+            </>}
+            {!manage&&row.state==='ASSIGNED'&&<Button disabled={busy} onClick={()=>change(row,'OUT_FOR_DELIVERY')}>Accept pickup</Button>}
+            {!manage&&row.state==='OUT_FOR_DELIVERY'&&<form className="space-y-3" onSubmit={e=>{
+              e.preventDefault()
+              const state=(e.nativeEvent as SubmitEvent).submitter?.getAttribute('value')
+              const note=text(new FormData(e.currentTarget),'note')
+              if(state==='FAILED'&&!note){say('Enter a reason for failure.');return}
+              if(state==='FAILED'||(state==='DELIVERED'&&confirm('Confirm delivery to '+row.name+'?')))change(row,state,undefined,note)
+            }}>
+              <label>Note or failure reason<textarea name="note" maxLength={500}/></label>
+              <div className="flex flex-wrap gap-2">
+                <Button value="DELIVERED" disabled={busy}>Mark delivered</Button>
+                <Button variant="outline" value="FAILED" disabled={busy}>Report failure</Button>
+              </div>
+            </form>}
             {manage&&row.state==='PENDING'&&<Assignment busy={busy} submit={id=>change(row,'ASSIGNED',id)}/>}
           </>}
         </article>)}
@@ -126,4 +150,5 @@ export function Board({manage}:{manage:boolean}){
     </div>}
   </>
 }
+
 

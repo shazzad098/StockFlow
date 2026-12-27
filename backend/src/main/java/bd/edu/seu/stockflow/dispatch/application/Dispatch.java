@@ -118,10 +118,23 @@ public class Dispatch {
         Stop current=get(actor,id,true);
         if(body.version()!=current.version())throw Rejection.stale(current.version());
         String next=body.state();
-        Long driver=body.driverId();
-        if(!actor.manages())throw Rejection.forbidden();
-        if(!"ASSIGNED".equals(next)||!"PENDING".equals(current.state()))throw invalid();
-        if(driver==null||db.queryForList(DRIVERS+" and u.id=? for share of u",driver).isEmpty())throw Rejection.invalid();
+        Long driver=current.driverId();
+        if(actor.manages()){
+            if("ASSIGNED".equals(next)&&"PENDING".equals(current.state())){
+                driver=body.driverId();
+                if(driver==null||db.queryForList(DRIVERS+" and u.id=? for share of u",driver).isEmpty())
+                    throw Rejection.invalid();
+            } else if("PENDING".equals(next)&&"FAILED".equals(current.state())&&body.driverId()==null){
+                driver=null;
+            } else throw invalid();
+        } else {
+            if(!Objects.equals(driver,actor.id())||body.driverId()!=null)throw Rejection.forbidden();
+            boolean pickup="ASSIGNED".equals(current.state())&&"OUT_FOR_DELIVERY".equals(next);
+            boolean close="OUT_FOR_DELIVERY".equals(current.state())&&Set.of("FAILED","DELIVERED").contains(next);
+            if(!pickup&&!close)throw invalid();
+            if("FAILED".equals(next)&&(body.reason()==null||body.reason().isBlank()))throw Rejection.invalid();
+        }
+        if(body.reason()!=null&&body.reason().length()>500)throw Rejection.invalid();
         db.update("update deliveries set state=?,driver_id=?,version=version+1,updated_at=now() where id=?",next,driver,id);
         var time=clock.instant();
         db.update("""
@@ -133,3 +146,4 @@ public class Dispatch {
     }
     private Rejection invalid(){return new Rejection(409,"INVALID_TRANSITION","Delivery state changed. Refresh this stop.");}
 }
+
