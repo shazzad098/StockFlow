@@ -57,7 +57,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-15 · P0 · Atomic write infrastructure**  
   Depends on SF-13. Apply V004 and V005. Build request claims, invoice constraints, audit and outbox. Rollback releases claim.
 
-- [ ] **SF-16 · P0 · Partial receiving**  
+- [x] **SF-16 · P0 · Partial receiving**  
   Depends on SF-14, SF-15. Receive 6 then 4 with replay. Verify weighted cost, payable and no over-receipt.
 
 ## Week 5 • Checkout correctness
@@ -223,3 +223,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 1a5cad7 | SF-13 / backend mvnw.cmd verify -Dit.test=LedgerIT | JDK 21 Windows PG 17.12 native | V002 to V003, rollback, immutable ledger and +10 opening | 2 IT passed, reconciled all balances | Pass | docs/evidence/SF-13.txt |
 | 47866b1 | SF-14 / backend mvnw.cmd verify -Dit.test=OrderIT | JDK 21 Windows PG 17.12 native | Draft, approve, duplicate invoice and cent allocation | OrderIT passed, stock and payable zero. Purchase UI follows with receiving | Pass | docs/evidence/SF-14.txt |
 | f746e25 | SF-15 / backend mvnw.cmd verify -Dit.test=IntentsIT | JDK 21 Windows PG 17.12 native | Sequential migrations, key, rollback, replay and invoice constraints | 2 integration tests passed, all 5 migrations validated | Pass | docs/evidence/SF-15.txt |
+| f6a44ae / fd50c40 | SF-16 / backend mvnw.cmd verify -Dit.test=ReceivingIT | JDK 21 Windows PG 17.12 native | 6 + replay + reject 5 + 4, cost and ledger | ReceivingIT passed. Initial browser selector timeout, all 12 passed after fix | Pass | docs/evidence/SF-16.txt |
