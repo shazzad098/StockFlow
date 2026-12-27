@@ -1,0 +1,65 @@
+Bundled Spring UI and PostgreSQL release suite
+Windows, Microsoft JDK 21, native PostgreSQL 17.12 and installed Chrome.
+The first pass failed because the two PostgreSQL processes shared a log file on Windows and a browser selector also matched Edit location.
+Separate logs and an exact Edit button selector were tested in the complete rerun below.
+The production schema exposed 40 API paths with no test probe.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.632 s -- in bd.edu.seu.stockflow.ClockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.470 s -- in bd.edu.seu.stockflow.PricingTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+2026-12-27T23:48:29.186+06:00  INFO 4152 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v005 (execution time 00:00.526s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.28 s -- in bd.edu.seu.stockflow.CatalogIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.092 s -- in bd.edu.seu.stockflow.CatalogueMigrationIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.076 s -- in bd.edu.seu.stockflow.CheckoutIT
+T04 passed 50 races. Remaining 2: 29, remaining 3: 21
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.888 s -- in bd.edu.seu.stockflow.ConcurrencyIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in bd.edu.seu.stockflow.ConnectionsIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.191 s -- in bd.edu.seu.stockflow.DashboardIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.093 s -- in bd.edu.seu.stockflow.DeliverySaleIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.124 s -- in bd.edu.seu.stockflow.DispatchIT
+Restart verified: 2026-12-27 23:48:16.553411+06 -> 2026-12-27 23:48:55.600726+06; invoice=SF-000057 paid=460.00 movement=-2 stock=8 replay=true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.965 s -- in bd.edu.seu.stockflow.DurabilityIT
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.656 s -- in bd.edu.seu.stockflow.HttpIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.346 s -- in bd.edu.seu.stockflow.IdentityMigrationIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.838 s -- in bd.edu.seu.stockflow.IntentsIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.71 s -- in bd.edu.seu.stockflow.InvoiceIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.908 s -- in bd.edu.seu.stockflow.LedgerIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in bd.edu.seu.stockflow.OrderIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.667 s -- in bd.edu.seu.stockflow.PartnersIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.443 s -- in bd.edu.seu.stockflow.PaymentsIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.200 s -- in bd.edu.seu.stockflow.ReceivingIT
+Recovery source {migration=005, sales=60, invoices=60, last_invoice=SF-000061, balances=73, units=231, movements=127, payments=65, allocated=93210.00, billed=93493.00}
+Recovery target {migration=005, sales=60, invoices=60, last_invoice=SF-000061, balances=73, units=231, movements=127, payments=65, allocated=93210.00, billed=93493.00}
+Recovery exceptions=0 SQL select i.id from inventory i left join stock_movements m on m.inventory_id=i.id group by i.id having i.on_hand<>coalesce(sum(m.delta),0)
+Recovery exceptions=0 SQL select s.id from sales s left join invoices n on n.sale_id=s.id group by s.id having count(n.id)<>1
+Recovery exceptions=0 SQL select s.id from sales s left join sale_items l on l.sale_id=s.id group by s.id having count(l.id)=0 or s.total<>sum(l.net_amount+l.vat)+s.delivery_fee
+Recovery Flyway validated and reopened invoice SF-000061 BDT 460.00
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.03 s -- in bd.edu.seu.stockflow.RestoreIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.77 s -- in bd.edu.seu.stockflow.SessionIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in bd.edu.seu.stockflow.StartupIT
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:48 min
+> stockflow@0.1.0 lint
+> stockflow@0.1.0 typecheck
+> stockflow@0.1.0 test:ci
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+> stockflow@0.1.0 build
+✓ built in 9.94s
+[1/16] e2e\dashboard.spec.ts:3:1 › manager dashboard and empty period
+[2/16] e2e\dispatch.spec.ts:3:1 › assign pinned stop and enforce driver scope
+[3/16] e2e\maps.spec.ts:3:1 › manual pin survives denied location and tile outage
+[4/16] e2e\partners.spec.ts:3:1 › manager saves credit and two addresses and cashier sees no limit
+[5/16] e2e\pos.spec.ts:3:1 › keyboard cart, shortage and lost response replay
+[6/16] e2e\products.spec.ts:10:1 › catalogue pricing, cashier privacy and archive
+[7/16] e2e\purchasing.spec.ts:3:1 › order approval, partial receipts and ledger history
+[8/16] e2e\shell.spec.ts:20:5 › demo API › owner landing, deep links and logout
+[9/16] e2e\shell.spec.ts:20:5 › demo API › lead landing, deep links and logout
+[10/16] e2e\shell.spec.ts:20:5 › demo API › till-a landing, deep links and logout
+[11/16] e2e\shell.spec.ts:20:5 › demo API › rider-a landing, deep links and logout
+[12/16] e2e\shell.spec.ts:35:3 › demo API › rejects incorrect password without losing login
+[13/16] e2e\shell.spec.ts:45:3 › shell at 360
+[14/16] e2e\shell.spec.ts:45:3 › shell at 768
+[15/16] e2e\shell.spec.ts:45:3 › shell at 1280
+[16/16] e2e\shell.spec.ts:45:3 › shell at 1440
+  16 passed (1.0m)

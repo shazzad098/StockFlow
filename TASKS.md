@@ -144,7 +144,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 
 ## Week 10 • Release and viva
 
-- [ ] **SF-41 · P0 · Release gate**  
+- [x] **SF-41 · P0 · Release gate**  
   Depends on SF-09, SF-23, SF-24, SF-28. Run P0 permissions, concurrency, rollback, replay, restore, map and UI checks. Capture evidence.
 
 - [ ] **SF-42 · P0 · Performance**  
@@ -236,3 +236,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | d8a98d5 / 372c74a | SF-26 / backend mvnw.cmd verify -Dit.test=DeliverySaleIT | JDK 21 Windows PG 17.12 native | 983 sale with manual fee, immutable destination | DeliverySaleIT and lint/types passed. Replay single stop, 383 due | Pass | docs/evidence/SF-26.txt |
 | 3ba4fe7 | SF-27 / frontend npm run test:browser -- e2e/dispatch.spec.ts | Chrome, PG 17.12 demo | Map selection and assignment with tiles blocked. Second driver denied | Assigned via marker. Non-owner list and map empty, detail 404 and customer map 403. Authorized bbox filtered | Pass | docs/evidence/SF-27.txt |
 | 0c2e7c1 | SF-28 / backend mvnw.cmd verify -Dit.test=DispatchIT | JDK 21 Windows PG 17.12 native | Active pickup, failure, reassignment and phone completion without stock effects | 8 events, stock 9, no additional movement. Chrome passed at 360 px, post-close detail 404 | Pass | docs/evidence/SF-28.txt |
+| d333968 / aeca26d / e673ffd | SF-41 / docs/release.md full procedure | JDK 21 Windows native PG 17.12 Chrome | P0 gate, restore, Flyway, three SQL checks and bundled UI | 4 Java unit, 31 integration, 3 client unit and 16 packaged browser checks passed. Zero reconciliation differences | Pass | docs/evidence/SF-41.txt |
