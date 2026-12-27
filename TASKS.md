@@ -71,7 +71,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-19 · P0 · Concurrency suite**  
   Depends on SF-18. Race 8 and 7 against 10 fifty times. Verify exactly one invoice per race. Also race duplicate keys.
 
-- [ ] **SF-20 · P0 · POS screen**  
+- [x] **SF-20 · P0 · POS screen**  
   Depends on SF-08, SF-17, SF-18. Keyboard search, preview, confirm and pending retry. Preserve cart after shortage and replay a lost response.
 
 ## Week 6 • Documents and settlement
@@ -227,3 +227,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 7ee1098 | SF-17 / backend mvnw.cmd test | JDK 21 Windows | 983 total, 383 due, rounding and credit | 3 pricing tests + clock test passed | Pass | docs/evidence/SF-17.txt |
 | d38fc6c | SF-18 / backend mvnw.cmd verify -Dit.test=CheckoutIT | JDK 21 Windows PG 17.12 native | Injected failure after invoice, then same-key retry | 2 IT passed. No partial rows, stock intact, replay, actor and price checks passed | Pass | docs/evidence/SF-18.txt |
 | f5965d1 | SF-19 / backend mvnw.cmd verify -Dit.test=ConcurrencyIT | JDK 21 Windows PG 17.12 native | T04 50 races and duplicate key | 50 single invoices. 20 left 2, 30 left 3. Same-key race one replay | Pass | docs/evidence/SF-19.txt |
+| 5a6fa1f | SF-20 / backend mvnw.cmd package + frontend npm run test:browser | JDK 21, PostgreSQL 17.12 demo, Chrome | Keyboard, shortage, replay and invoice | 13 browser tests passed. Same invoice after lost response, 8 left from 10 | Pass | docs/evidence/SF-20.txt |

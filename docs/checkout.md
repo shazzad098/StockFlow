@@ -24,3 +24,16 @@ For the rollback demonstration use the isolated CheckoutIT test configuration. I
 From backend, run `./mvnw verify -Dit.test=ConcurrencyIT` with an isolated test database. The two worker threads open transactions, record PostgreSQL backend PIDs and wait at a bounded barrier. Both then call the proxied checkout method. Only a 409 INSUFFICIENT_STOCK is an expected rejected sale. Other worker errors fail the run. Each round has a fresh variant, its own committed ten-unit opening and unique request keys. This resets the fixture without truncating any shared table.
 
 The test checks exactly one successful checkout, one deduction, one sale line and one invoice linked to an allocation and a PDF event. It compares units sold with the final balance, reconciles every inventory row and checks the final number of sales and key claims across all rounds. A separate two-session race submits the same command with one key. Its results must carry identical IDs and exactly one replay flag.
+
+## Using the till
+
+Open /pos as a cashier, manager or administrator. Press Enter on an exact SKU or barcode. Repeating it changes the existing quantity. A partial search offers a choice. A blank payment field on preview means paid in full. The client sends the explicit confirmed amount at checkout. Close the review with Escape to make changes. A shortage preserves the cart.
+
+If checkout has an uncertain outcome, return to /pos with the original account and tab. The pending key and request body are stored per staff ID in that tab's session storage until confirmed or definitively rejected. The browser does not retry in the background. Avoid closing the tab or clearing site storage before reconciliation. Inspect invoice history before creating another sale if the original tab is lost.
+
+```powershell
+Invoke-StockFlowApi GET 'sales?page=0&size=20'
+Invoke-StockFlowApi GET "sales/$($sale.id)"
+```
+
+Cashier history is filtered by the signed-in cashier's ID. The detail view keeps the posted totals separate from the current balance. For the integration test in Chrome, use a fresh demo server and run `npm run test:browser -- e2e/pos.spec.ts`. The browser lets a checkout reach the server and drops the first response. The second attempt must carry the original key and return the original invoice.
