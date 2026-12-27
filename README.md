@@ -118,3 +118,4 @@ V002 adds master data and warehouse balances. On each variant insert, a PostgreS
 `CatalogueMigrationIT` checks both fresh migration and an isolated V001 schema with existing staff upgraded to V002. Constraint failures use independent transactions. The test only uses synthetic contacts.
 
 See [catalogue API examples](docs/catalogue.md) for product creation, variant changes, images and archive.
+See [partner API examples](docs/partners.md) for supplier SKUs, customer credit and address book operations.
