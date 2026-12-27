@@ -1,0 +1,19 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.237 s -- in bd.edu.seu.stockflow.ClockTest
+2026-12-27T22:41:49.696+06:00  INFO 8484 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:63496/stockflow_test (PostgreSQL 17.12)
+2026-12-27T22:41:50.261+06:00  INFO 8484 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v001 (execution time 00:00.104s)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.95 s -- in bd.edu.seu.stockflow.HttpIT
+2026-12-27T22:42:00.702+06:00  INFO 8484 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:63496/stockflow_test (PostgreSQL 17.12)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.831 s -- in bd.edu.seu.stockflow.SessionIT
+[INFO] BUILD SUCCESS
+[INFO] Total time:  54.892 s
+2026-12-27T22:41:58.698+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=44321574-d4f6-44dc-9e13-13a675dfc1a4 method=POST route=null status=403 code=CSRF_INVALID durationMs=3
+2026-12-27T22:42:04.456+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=edbb9214-b037-44e1-9279-a81c00367e2b method=PATCH route=null status=403 code=CSRF_INVALID durationMs=4
+2026-12-27T22:42:04.926+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=b2c4892a-def7-4eb7-af23-2b7f7858479a method=GET route=null status=401 code=SESSION_EXPIRED durationMs=11
+2026-12-27T22:42:05.564+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=215ec627-627f-4712-bbce-d512c47b0927 method=POST route=/api/v1/users status=409 code=DUPLICATE_LOGIN durationMs=19
+2026-12-27T22:42:05.743+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=6c0386a0-dfe2-4a6d-91df-79b72258a253 method=GET route=/api/v1/users status=403 code=FORBIDDEN durationMs=9
+2026-12-27T22:42:05.750+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=a7937947-878d-43ac-801b-395c79dbb394 method=GET route=null status=403 code=FORBIDDEN durationMs=6
+2026-12-27T22:42:05.757+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=2838d482-5b08-4930-a274-82855f00d984 method=GET route=/api/v1/login-events status=403 code=FORBIDDEN durationMs=6
+2026-12-27T22:42:05.814+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=edad2339-590e-44c5-8e8a-1d6253557c07 method=GET route=null status=401 code=SESSION_EXPIRED durationMs=4
+2026-12-27T22:42:05.829+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=664689aa-39d3-4ebe-ad4a-939335132f37 method=PATCH route=/api/v1/users/{id} status=409 code=STALE_VERSION durationMs=7
+2026-12-27T22:42:05.983+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=34e95c3e-af89-465c-9733-5648b508dcb2 method=POST route=/api/v1/sessions status=401 code=LOGIN_FAILED durationMs=150
+2026-12-27T22:42:06.191+06:00  INFO 8484 --- [stockflow] [           main] b.e.s.stockflow.platform.web.RequestIds  : requestId=0cd8adf7-ad23-4d70-a788-b776fce31a9a method=GET route=null status=401 code=SESSION_EXPIRED durationMs=4

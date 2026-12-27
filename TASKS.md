@@ -26,7 +26,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-06 · P0 · Identity migration**  
   Depends on SF-04. Apply V001 and seed roles. Verify normalized login uniqueness and one default warehouse.
 
-- [ ] **SF-07 · P0 · Sessions and access**  
+- [x] **SF-07 · P0 · Sessions and access**  
   Depends on SF-05, SF-06. Implement login, logout, CSRF, profile, staff administration and suspension. Pass revoked-session checks.
 
 - [ ] **SF-08 · P0 · Role navigation**  
@@ -214,3 +214,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 1f97159 | SF-04 / backend mvnw.cmd verify -Dit.test=ConnectionsIT | JDK 21 Windows PG 17.12 native | Two simultaneous sessions | Distinct PIDs and transaction IDs. Docker path untested | Pass | docs/evidence/SF-04.txt |
 | 8376578 | SF-05 / backend mvnw.cmd verify -Dit.test=HttpIT | JDK 21 Windows | Validate wire DTOs, 400/422 and OpenAPI | 3 HTTP tests, frontend lint, typecheck and 3 tests passed | Pass | docs/evidence/SF-05.txt |
 | 49de339 | SF-06 / backend mvnw.cmd verify -Dit.test=IdentityMigrationIT | JDK 21 Windows PG 17.12 native | V001 empty database, roles, login and default constraints | Flyway validated, four roles and one MAIN. All four invalid inserts rejected | Pass | docs/evidence/SF-06.txt |
+| a3c7422 | SF-07 / backend mvnw.cmd verify -Dit.test=SessionIT,HttpIT | JDK 21 Windows PG 17.12 native | Revoke sessions and enforce access | 5 IT passed including role change, suspension, password and CSRF | Pass | docs/evidence/SF-07.txt |

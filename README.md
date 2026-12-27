@@ -15,7 +15,7 @@ Set-Location backend
 .\mvnw.cmd verify
 ```
 
-On Unix use `./mvnw`. The wrapper downloads Maven 3.9.11 on first use. Surefire runs *Test classes. Failsafe runs *IT classes during verify. The bootstrap startup test isolates the web context from the database. An invalid shop time zone must fail startup. A normal application launch requires PostgreSQL.
+On Unix use `./mvnw`. The wrapper downloads Maven 3.9.11 on first use. Surefire runs *Test classes. Failsafe runs *IT classes during verify. StartupIT now starts the full web context with an isolated PostgreSQL database. An invalid shop time zone must fail startup. A normal application launch requires PostgreSQL.
 
 The environment variable names are in [.env.example](.env.example). Supply values in the process environment. Spring does not load a .env file automatically. Use separate databases for local, demo, test and production. Only run against a database you created for that purpose. Hibernate validates the schema and Flyway owns migrations. Production uses the prod profile behind HTTPS.
 
@@ -65,3 +65,40 @@ To check the initial schema independently, run the following after configuring t
 ```
 
 The test validates Flyway checksums, checks all four codes and the MAIN default, then attempts a second default, a duplicate normalized login and invalid unnormalized logins. Each rejected insert is a separate transaction.
+
+## First login and identity API
+
+In a new local database, set SPRING_PROFILES_ACTIVE to local and supply STOCKFLOW_BOOTSTRAP_PASSWORD for the first start. Only an empty users table is eligible. The login is owner. Passwords require 8 characters with a maximum of 72 UTF-8 bytes for BCrypt. In a separate demo database, the demo profile also provisions lead, till-a, till-b, rider-a and rider-b with that temporary secret. Use fictional data only. Omit the bootstrap value on later starts. No bootstrap runs under prod.
+
+```powershell
+# From backend in PowerShell 7, after setting database variables
+$env:SPRING_PROFILES_ACTIVE = 'local'
+$env:STOCKFLOW_BOOTSTRAP_PASSWORD = Read-Host -MaskInput 'First administrator password'
+try { .\mvnw.cmd spring-boot:run } finally { Remove-Item Env:STOCKFLOW_BOOTSTRAP_PASSWORD }
+```
+
+In another PowerShell 7 terminal use the HTTP example above first, then call the following on a disposable local database.
+
+```powershell
+function Invoke-StockFlowApi($method,$path,$body) {
+  $argsForRequest = @{Method=$method; Uri="$base/$path"; WebSession=$browser; Headers=$headers}
+  if ($null -ne $body) {
+    $argsForRequest.Body = $body | ConvertTo-Json -Depth 8
+    $argsForRequest.ContentType = 'application/json'
+  }
+  Invoke-RestMethod @argsForRequest
+}
+$me = Invoke-StockFlowApi POST sessions @{login='owner'; password=(Read-Host -MaskInput 'Password')}
+$headers['X-CSRF-TOKEN'] = (Invoke-RestMethod "$base/csrf" -WebSession $browser).token
+Invoke-StockFlowApi GET sessions/current
+$me = Invoke-StockFlowApi PATCH profile @{version=$me.version; name='Demo operator'}
+$staff = Invoke-StockFlowApi POST users @{login='extra-till'; name='Demo cashier'; roles=@('CASHIER'); initialPassword=(Read-Host -MaskInput 'New staff password')}
+Invoke-StockFlowApi GET 'users?role=CASHIER&enabled=true'
+Invoke-StockFlowApi PATCH "users/$($staff.id)" @{enabled=$false; roles=@('CASHIER'); version=$staff.version}
+Invoke-StockFlowApi GET "login-events?userId=$($me.id)"
+Invoke-StockFlowApi DELETE sessions/current
+# Alternatively, while signed in, change password and invalidate existing sessions
+# Invoke-StockFlowApi POST profile/password @{currentPassword=(Read-Host -MaskInput 'Current'); newPassword=(Read-Host -MaskInput 'New')}
+```
+
+A role change or suspension invalidates outstanding session tickets on their next authenticated call. The requesting administrator cannot suspend themselves or remove their own administrator role. Password reset is part of SF-31.
