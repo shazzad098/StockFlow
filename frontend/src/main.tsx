@@ -16,18 +16,20 @@ import {Pos} from './features/sales/Pos'
 import {InvoicePreview,Sales} from './features/sales/Sales'
 import {Payments} from './features/finance/Payments'
 import {Dashboard} from './features/reporting/Dashboard'
+import {Board} from './features/dispatch/Board'
 import './styles.css'
 
 const routes=[
-  {path:'/payments',name:'Payments',cap:'sales',icon:<ShoppingCart/>},
+  {path:'/dashboard',name:'Dashboard',cap:'dashboard',icon:<LayoutDashboard/>},
+  {path:'/pos',name:'Point of sale',cap:'pos',icon:<ShoppingCart/>},
   {path:'/sales',name:'Sales',cap:'sales',icon:<ShoppingCart/>},
+  {path:'/products',name:'Products',cap:'products',icon:<Box/>},
   {path:'/inventory',name:'Inventory',cap:'inventory',icon:<Box/>},
   {path:'/purchases',name:'Purchase orders',cap:'purchases',icon:<Truck/>},
   {path:'/customers',name:'Customers',cap:'customers',icon:<UsersRound/>},
   {path:'/suppliers',name:'Suppliers',cap:'suppliers',icon:<Truck/>},
-  {path:'/products',name:'Products',cap:'products',icon:<Box/>},
-  {path:'/dashboard',name:'Dashboard',cap:'dashboard',icon:<LayoutDashboard/>},
-  {path:'/pos',name:'Point of sale',cap:'pos',icon:<ShoppingCart/>},
+  {path:'/payments',name:'Payments',cap:'sales',icon:<ShoppingCart/>},
+  {path:'/dispatch',name:'Dispatch',cap:'dispatch',icon:<Truck/>},
   {path:'/my-deliveries',name:'My deliveries',cap:'my-deliveries',icon:<Truck/>},
   {path:'/admin/users',name:'Staff accounts',cap:'users',icon:<UsersRound/>},
   {path:'/profile',name:'My profile',cap:'profile',icon:<CircleUserRound/>},
@@ -91,7 +93,8 @@ function App(){
     <Button variant="ghost" aria-label="Sign out" onClick={logout}><LogOut size={18}/><span className="hidden md:block">Sign out</span></Button>
   </div>}>
     {failed&&<p role="alert">Could not sign out. Check your connection and retry.</p>}
-        {['customers','suppliers'].includes(route.cap)?<Directory supplier={route.cap==='suppliers'} manage={user.capabilities.includes('purchases')}/>:
+    {['dispatch','my-deliveries'].includes(route.cap)?<Board manage={route.cap==='dispatch'}/>:
+    ['customers','suppliers'].includes(route.cap)?<Directory supplier={route.cap==='suppliers'} manage={user.capabilities.includes('purchases')}/>:
     route.cap==='inventory'?<Inventory/>:
     route.cap==='purchases'?<Purchases/>:
     route.cap==='dashboard'?<Dashboard/>:
@@ -106,3 +109,4 @@ function App(){
   </AppShell>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
+

@@ -12,11 +12,11 @@ export type Link = {path:string;name:string;icon:ReactNode}
 export function AppShell({links,title,children,account}:{links:Link[];title:string;children:ReactNode;account:ReactNode}){
   const drawer=useRef<HTMLDialogElement>(null)
   const nav=<nav aria-label="Workspace" className="space-y-1 p-4">
-    {links.map(link=><a className="flex items-center gap-3 rounded-lg p-3 hover:bg-canvas aria-current:bg-teal-50 aria-current:text-primary"
+    {links.map(link=><a className="flex items-center gap-3 rounded-lg p-3 hover:bg-canvas aria-[current=page]:bg-teal-50 aria-[current=page]:text-primary"
       key={link.path} href={link.path} aria-current={location.pathname===link.path?'page':undefined}>{link.icon}{link.name}</a>)}
   </nav>
   return <div className="min-h-screen xl:pl-[232px]">
-    <aside className="fixed inset-y-0 left-0 hidden w-[232px] border-r border-line bg-white xl:block">
+    <aside className="fixed overflow-y-auto inset-y-0 left-0 hidden w-[232px] border-r border-line bg-white xl:block">
       <div className="flex h-16 items-center px-6"><Brand/></div>{nav}
     </aside>
     <dialog ref={drawer} aria-label="Navigation" className="m-0 h-dvh max-h-none w-72 text-ink backdrop:bg-ink/40">
@@ -29,3 +29,4 @@ export function AppShell({links,title,children,account}:{links:Link[];title:stri
     <main className="mx-auto max-w-[1600px] space-y-6 p-4 md:p-6"><h1>{title}</h1>{children}</main>
   </div>
 }
+

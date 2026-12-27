@@ -46,6 +46,7 @@ for(const width of [360,768,1280,1440]){
     await page.route('**/api/v1/sessions/current',route=>route.fulfill({json:{
       id:4,login:'rider-a',name:'পরীক্ষামূলক পরিবহন কর্মী',roles:['DRIVER'],capabilities:['my-deliveries','profile'],
     }}))
+    await page.route('**/api/v1/deliveries**',route=>route.fulfill({json:{items:[],totalPages:0}}))
     await page.setViewportSize({width,height:800})
     await page.goto('/admin/users')
     await expect(page.getByRole('heading',{name:'My deliveries'})).toBeVisible()
@@ -61,3 +62,4 @@ for(const width of [360,768,1280,1440]){
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
   })
 }
+
