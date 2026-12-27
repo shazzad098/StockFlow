@@ -61,7 +61,7 @@ class CheckoutBenchmark extends ShopFixture {
     private void seed()throws Exception{
         var till=user(Role.CASHIER);
         var owner=user(Role.ADMIN);
-        var warehouse=ledger.warehouse(null);
+        long warehouse=tx.execute(status->ledger.warehouse(null));
         ids.addAll(db.queryForList("""
            with c as (insert into categories(name) values('Load fixture') returning id),
            p as (insert into products(name,category_id) select 'Lamp',id from c returning id)
@@ -147,3 +147,4 @@ class CheckoutBenchmark extends ShopFixture {
         }finally{clients.forEach(HttpClient::close);}
     }
 }
+
