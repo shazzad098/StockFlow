@@ -106,3 +106,9 @@ A role change or suspension invalidates outstanding session tickets on their nex
 ## Navigation checks
 
 Set STOCKFLOW_E2E_PASSWORD in the test terminal only to exercise all role checks against a dedicated demo server. Use `npm run test:browser` in frontend. Without that value the four responsive checks run with a simulated session and the five server-backed checks are reported as skipped. No credentials are saved by the browser suite.
+
+## Automated checks
+
+Run `./infra/verify.ps1` in PowerShell 7 at the project root after configuring JAVA_HOME and the isolated database test route above. The server check runs Maven verify (including integration tests) and captures the Maven dependency tree. The client check starts with npm ci. It records installed versions, lint, types, unit tests, build and Chrome checks. Use `-Part server` or `-Part client` to run either independently. Set STOCKFLOW_E2E_PASSWORD only when the matching demo service is ready on loopback port 8080.
+
+Inspect the command transcripts in .tools/checks locally. The script stops on a nonzero exit. Only sanitized evidence belongs in docs/evidence. Review skipped browser tests separately from passes.

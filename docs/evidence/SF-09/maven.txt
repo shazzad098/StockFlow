@@ -1,0 +1,14 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.349 s -- in bd.edu.seu.stockflow.ClockTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+2026-12-27T22:46:11.309+06:00  INFO 13100 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:63833/stockflow_test (PostgreSQL 17.12)
+2026-12-27T22:46:11.940+06:00  INFO 13100 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v001 (execution time 00:00.150s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 51.68 s -- in bd.edu.seu.stockflow.ConnectionsIT
+2026-12-27T22:46:28.360+06:00  INFO 13100 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:63833/stockflow_test (PostgreSQL 17.12)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.366 s -- in bd.edu.seu.stockflow.HttpIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.419 s -- in bd.edu.seu.stockflow.IdentityMigrationIT
+2026-12-27T22:46:36.045+06:00  INFO 13100 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:63833/stockflow_test (PostgreSQL 17.12)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.16 s -- in bd.edu.seu.stockflow.SessionIT
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in bd.edu.seu.stockflow.StartupIT
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:25 min

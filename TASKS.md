@@ -32,7 +32,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-08 · P0 · Role navigation**  
   Depends on SF-07. Test each landing route, logout cleanup, direct links, keyboard focus and mobile shell.
 
-- [ ] **SF-09 · P0 · Automated checks**  
+- [x] **SF-09 · P0 · Automated checks**  
   Depends on SF-04, SF-05. Run Maven verify, frontend checks and migrations in isolation. Retain logs and dependency versions.
 
 ## Week 3 • Catalogue and partners
@@ -216,3 +216,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 49de339 | SF-06 / backend mvnw.cmd verify -Dit.test=IdentityMigrationIT | JDK 21 Windows PG 17.12 native | V001 empty database, roles, login and default constraints | Flyway validated, four roles and one MAIN. All four invalid inserts rejected | Pass | docs/evidence/SF-06.txt |
 | a3c7422 | SF-07 / backend mvnw.cmd verify -Dit.test=SessionIT,HttpIT | JDK 21 Windows PG 17.12 native | Revoke sessions and enforce access | 5 IT passed including role change, suspension, password and CSRF | Pass | docs/evidence/SF-07.txt |
 | 265a5a6 | SF-08 / frontend npm run test:browser with demo env | Chrome, demo PG 17.12 | 4 landings, direct links, logout, focus | 5 demo + 4 simulated responsive browser tests, 3 unit tests, lint, types and build passed | Pass | docs/evidence/SF-08.txt |
+| b7ef98f | SF-09 / infra/verify.ps1 -Part server and -Part client | Windows JDK 21, native PG 17.12, Node 26, Chrome | Isolated full build + migration | 1 unit, 8 IT, 3 UI units, 9 browser tests passed. ESLint deprecation warning | Pass | docs/evidence/SF-09/ |
