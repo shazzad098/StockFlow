@@ -1,0 +1,50 @@
+Revision 1631c00
+Microsoft Windows 10 Pro 10.0.19045, 12495184 KiB visible RAM
+Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz, 4 logical processors
+Microsoft JDK 21.0.13.1, TieredStopAtLevel=1, Xmx768m, native PostgreSQL 17.12, local HTTP
+backend mvnw.cmd -ntp -B verify -Dit.test=CheckoutBenchmark
+Benchmark SKU plan [Index Scan using active_skus on product_variants  (cost=0.28..8.29 rows=1 width=8),   Index Cond: (sku = 'LOAD-55'::text)]
+Seed committed 1000
+Seed committed 2000
+Seed committed 3000
+Seed committed 4000
+Seed committed 5000
+Seed committed 6000
+Seed committed 7000
+Seed committed 8000
+Seed committed 9000
+Seed committed 10000
+Benchmark variants=1000 sales=10000 real checkouts clients=10 PDF worker off
+Benchmark search requests=200 clients=10 success=200 errors=0 []
+Benchmark search p50=40.570 p95=143.716 max=401.492 milliseconds
+Benchmark checkout requests=200 clients=10 success=200 errors=0 []
+Benchmark checkout p50=56.430 p95=421.185 max=1803.991 milliseconds
+Benchmark verified 10200 sales, invoices and allocations. Stock 9800, ledger matches.
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 99.81 s -- in bd.edu.seu.stockflow.CheckoutBenchmark
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:02 min
+[INFO] Finished at: 2026-12-27T23:54:49+06:00
+> stockflow@0.1.0 lint
+> stockflow@0.1.0 typecheck
+> stockflow@0.1.0 test:ci
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+> stockflow@0.1.0 build
+✓ built in 18.99s
+[1/16] e2e\dashboard.spec.ts:3:1 › manager dashboard and empty period
+[2/16] e2e\dispatch.spec.ts:3:1 › assign pinned stop and enforce driver scope
+[3/16] e2e\maps.spec.ts:3:1 › manual pin survives denied location and tile outage
+[4/16] e2e\partners.spec.ts:3:1 › manager saves credit and two addresses and cashier sees no limit
+[5/16] e2e\pos.spec.ts:3:1 › keyboard cart, shortage and lost response replay
+[6/16] e2e\products.spec.ts:10:1 › catalogue pricing, cashier privacy and archive
+[7/16] e2e\purchasing.spec.ts:3:1 › order approval, partial receipts and ledger history
+[8/16] e2e\shell.spec.ts:20:5 › demo API › owner landing, deep links and logout
+[9/16] e2e\shell.spec.ts:20:5 › demo API › lead landing, deep links and logout
+[10/16] e2e\shell.spec.ts:20:5 › demo API › till-a landing, deep links and logout
+[11/16] e2e\shell.spec.ts:20:5 › demo API › rider-a landing, deep links and logout
+[12/16] e2e\shell.spec.ts:35:3 › demo API › rejects incorrect password without losing login
+[13/16] e2e\shell.spec.ts:45:3 › shell at 360
+[14/16] e2e\shell.spec.ts:45:3 › shell at 768
+[15/16] e2e\shell.spec.ts:45:3 › shell at 1280
+[16/16] e2e\shell.spec.ts:45:3 › shell at 1440
+  16 passed (42.8s)
