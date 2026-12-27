@@ -12,7 +12,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-02 · P0 · Initialize backend**  
   Depends on SF-01. Create Java 21 Maven wrapper, Spring dependencies, test and integration phases. Verify context startup.
 
-- [ ] **SF-03 · P0 · Initialize client**  
+- [x] **SF-03 · P0 · Initialize client**  
   Depends on SF-01. Create strict React TypeScript app, UI tokens, lockfile, lint, typecheck, test:ci, build and dev scripts. Render shell.
 
 - [ ] **SF-04 · P0 · Prepare PostgreSQL**  
@@ -210,3 +210,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | Pending | SF-19 / T04 | PostgreSQL test profile | One committed sale per race | Not run | Pending | To be recorded |
 | 6d29d70 | SF-01 / node docs/check-foundation.mjs | Windows / Node 26 | Independent fixtures, ERD and four roles | Reviewed scope and ERD, verified 98300 / 38300 / 22000 cents | Pass | docs/foundation.md |
 | 4d55d75 | SF-02 / backend/mvnw.cmd verify in backend | Windows JDK 21.0.13.1 / Maven 3.9.11 | Unit and web context start | 1 unit + 1 IT passed, DB excluded | Pass | docs/evidence/SF-02.md |
+| 794203d | SF-03 / frontend npm run lint, typecheck, test:ci, build, test:browser | Windows Node 26.8.2 Chrome | Responsive shell and scripts | 1 unit + 4 Chrome checks passed, build clean | Pass | docs/evidence/SF-03.txt |

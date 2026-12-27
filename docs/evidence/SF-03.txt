@@ -1,0 +1,61 @@
+
+> stockflow@0.1.0 lint
+> eslint src --max-warnings 0
+
+
+> stockflow@0.1.0 typecheck
+> tsc --noEmit
+
+
+> stockflow@0.1.0 test:ci
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.12 D:/Projects/Advanced Java Project/frontend
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  22:33:16
+   Duration  1.28s (transform 201ms, setup 0ms, import 582ms, tests 55ms, environment 0ms)
+
+
+> stockflow@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1680 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    0.45 kB │ gzip:  0.30 kB
+dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2           10.30 kB
+dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2            11.33 kB
+dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2             18.78 kB
+dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2                18.91 kB
+dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2         25.99 kB
+dist/assets/noto-sans-bengali-bengali-400-normal-BFibWJDZ.woff2   44.35 kB
+dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2                48.37 kB
+dist/assets/noto-sans-bengali-bengali-400-normal-BymQv2v6.woff    54.27 kB
+dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2            85.16 kB
+dist/assets/index-CBzD-5kG.css                                    15.51 kB │ gzip:  4.21 kB
+dist/assets/index-D8Uetm9v.js                                    261.82 kB │ gzip: 82.07 kB
+✓ built in 6.15s
+
+> stockflow@0.1.0 test:browser
+> playwright test
+
+[WebServer] (node:3460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 4 tests using 1 worker
+
+(node:1752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/4] e2e\shell.spec.ts:3:3 › shell at 360
+[2/4] e2e\shell.spec.ts:3:3 › shell at 768
+[3/4] e2e\shell.spec.ts:3:3 › shell at 1280
+[4/4] e2e\shell.spec.ts:3:3 › shell at 1440
+  4 passed (40.5s)
