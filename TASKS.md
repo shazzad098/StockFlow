@@ -101,7 +101,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 
 ## Week 8 • Dispatch and reversals
 
-- [ ] **SF-28 · P0 · Delivery states**  
+- [x] **SF-28 · P0 · Delivery states**  
   Depends on SF-27. Test pickup, completion, failure and rescheduling. Failed delivery leaves stock untouched. Clear closed stops.
 
 - [ ] **SF-29 · P1 · Returns and counts**  
@@ -235,3 +235,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | d131e15 | SF-25 / frontend npm run test:browser -- e2e/maps.spec.ts | Chrome, PG 17.12 demo | Denied location and failed tiles | Manual pin saved. Attribution, text fallback and stale update verified | Pass | docs/evidence/SF-25.txt |
 | d8a98d5 / 372c74a | SF-26 / backend mvnw.cmd verify -Dit.test=DeliverySaleIT | JDK 21 Windows PG 17.12 native | 983 sale with manual fee, immutable destination | DeliverySaleIT and lint/types passed. Replay single stop, 383 due | Pass | docs/evidence/SF-26.txt |
 | 3ba4fe7 | SF-27 / frontend npm run test:browser -- e2e/dispatch.spec.ts | Chrome, PG 17.12 demo | Map selection and assignment with tiles blocked. Second driver denied | Assigned via marker. Non-owner list and map empty, detail 404 and customer map 403. Authorized bbox filtered | Pass | docs/evidence/SF-27.txt |
+| 0c2e7c1 | SF-28 / backend mvnw.cmd verify -Dit.test=DispatchIT | JDK 21 Windows PG 17.12 native | Active pickup, failure, reassignment and phone completion without stock effects | 8 events, stock 9, no additional movement. Chrome passed at 360 px, post-close detail 404 | Pass | docs/evidence/SF-28.txt |

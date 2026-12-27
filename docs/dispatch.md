@@ -43,3 +43,17 @@ $headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
 $assigned = Invoke-StockFlowApi PATCH "deliveries/$($stop.id)/status" @{version=$stop.version;state='ASSIGNED';driverId=$drivers[0].id}
 $headers.Remove('Idempotency-Key')
 ```
+
+## Pickup and completion
+
+Sign in as the assigned driver and refresh the session helper's CSRF header. Pickup and completion each need a new request key. Reusing a key never reopens access after completion.
+
+```powershell
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+$trip = Invoke-StockFlowApi PATCH "deliveries/$($stop.id)/status" @{state='OUT_FOR_DELIVERY';version=$assigned.version}
+$headers['Idempotency-Key'] = [guid]::NewGuid().ToString()
+Invoke-StockFlowApi PATCH "deliveries/$($stop.id)/status" @{state='DELIVERED';version=$trip.version;reason='Confirmed'}
+$headers.Remove('Idempotency-Key')
+```
+
+To simulate an unsuccessful stop use FAILED with a nonblank reason in place of DELIVERED. In the manager session, refresh the failed stop and PATCH PENDING using the current version and a new key. This clears the assignment. Assign another driver to try again. The service records events and does not call the stock ledger.

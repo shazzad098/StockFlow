@@ -1,0 +1,23 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.429 s -- in bd.edu.seu.stockflow.ClockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.290 s -- in bd.edu.seu.stockflow.PricingTest
+2026-12-27T23:41:12.246+06:00  INFO 7916 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:52027/stockflow_test (PostgreSQL 17.12)
+2026-12-27T23:41:13.600+06:00  INFO 7916 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v005 (execution time 00:00.670s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 63.66 s -- in bd.edu.seu.stockflow.DispatchIT
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:38 min
+First Chrome run started before port 8080 was ready. Reran after startup.
+
+> stockflow@0.1.0 test:browser
+> playwright test e2e/dispatch.spec.ts
+
+
+[WebServer] (node:5108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:10772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/1] e2e\dispatch.spec.ts:3:1 › assign pinned stop and enforce driver scope
+  1 passed (18.1s)
