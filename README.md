@@ -143,3 +143,7 @@ The documents do not specify a cashier discount ceiling. The current policy rest
 
 Use `./mvnw test` in backend to check the BDT fixture, the exact credit boundary and a one-cent excess, overpayment, negative values, unsupported discounts, quantity overflow and deterministic allocation.
 See [checkout API examples](docs/checkout.md) for preview, confirmation, replay and the rollback test.
+
+## Dashboard
+
+For an authenticated manager or administrator, run `Invoke-StockFlowApi GET 'dashboard?from=2026-12-01&to=2026-12-31'` with the session helper. The default is today in Asia/Dhaka. The range is inclusive. Monthly sales cover the calendar month of the end date. Net product sales exclude tax and delivery. Purchases use posted receipt value and date. Receivables and payables use all open documents, independently of the period. Stock counts distinguish zero from positive low stock. Each request uses a repeatable-read transaction.

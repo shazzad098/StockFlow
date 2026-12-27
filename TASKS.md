@@ -82,7 +82,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-22 · P0 · Payments**  
   Depends on SF-16, SF-18. Record cash, bank, bKash and Nagad. Collect 383 once and reject overpayment or duplicate references.
 
-- [ ] **SF-23 · P0 · Dashboard**  
+- [x] **SF-23 · P0 · Dashboard**  
   Depends on SF-16, SF-20, SF-22. Reconcile purchases, balances, counts, net sales and low stock. Debt collection must not change revenue.
 
 - [ ] **SF-24 · P0 · Durability**  
@@ -230,3 +230,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 5a6fa1f | SF-20 / backend mvnw.cmd package + frontend npm run test:browser | JDK 21, PostgreSQL 17.12 demo, Chrome | Keyboard, shortage, replay and invoice | 13 browser tests passed. Same invoice after lost response, 8 left from 10 | Pass | docs/evidence/SF-20.txt |
 | 8e15aeb / 4a5ce66 | SF-21 / backend mvnw.cmd verify -Dit.test=InvoiceIT | JDK 21 Windows PG 17.12 native | Renderer failure, retry, unchanged price, access | InvoiceIT passed and A4 visually reviewed. Client build passed | Pass | docs/evidence/SF-21.txt |
 | b62ddb9 / 30f4150 | SF-22 / backend mvnw.cmd verify -Dit.test=PaymentsIT | JDK 21 Windows PG 17.12 native | Collect 383 once, all methods, supplier balance and denied overpayments | 2 IT + client lint, types, unit checks passed. Browser flow pending | Pass | docs/evidence/SF-22.txt |
+| 72813a7 / 57c53cc | SF-23 / backend mvnw.cmd verify -Dit.test=DashboardIT | JDK 21 Windows PG 17.12 native | Sales, purchases, counts and debt | DashboardIT + 14 Chrome checks passed. See overview PNGs | Pass | docs/evidence/SF-23.txt |

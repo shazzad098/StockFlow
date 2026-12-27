@@ -1,0 +1,78 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.224 s -- in bd.edu.seu.stockflow.ClockTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in bd.edu.seu.stockflow.PricingTest
+2026-12-27T23:27:13.167+06:00  INFO 5564 --- [stockflow] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://127.0.0.1:50858/stockflow_test (PostgreSQL 17.12)
+2026-12-27T23:27:15.154+06:00  INFO 5564 --- [stockflow] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema "public", now at version v005 (execution time 00:01.028s)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 113.7 s -- in bd.edu.seu.stockflow.DashboardIT
+[INFO] BUILD SUCCESS
+[INFO] Total time:  02:28 min
+
+> stockflow@0.1.0 lint
+> eslint src --max-warnings 0
+
+
+> stockflow@0.1.0 typecheck
+> tsc --noEmit
+
+
+> stockflow@0.1.0 test:ci
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.12 D:/Projects/Advanced Java Project/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  3 passed (3)
+   Start at  23:27:54
+   Duration  2.22s (transform 534ms, setup 0ms, import 1.23s, tests 332ms, environment 1ms)
+
+
+> stockflow@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1695 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                    0.45 kB │ gzip:  0.31 kB
+dist/assets/inter-vietnamese-wght-normal-DhWuCktV.woff2           10.30 kB
+dist/assets/inter-greek-ext-wght-normal-B3KD7d9_.woff2            11.33 kB
+dist/assets/inter-cyrillic-wght-normal-2agz58b6.woff2             18.78 kB
+dist/assets/inter-greek-wght-normal-Cya7PFu9.woff2                18.91 kB
+dist/assets/inter-cyrillic-ext-wght-normal-msQlbvh4.woff2         25.99 kB
+dist/assets/noto-sans-bengali-bengali-400-normal-BFibWJDZ.woff2   44.35 kB
+dist/assets/inter-latin-wght-normal-B-_oQOMI.woff2                48.37 kB
+dist/assets/noto-sans-bengali-bengali-400-normal-BymQv2v6.woff    54.27 kB
+dist/assets/inter-latin-ext-wght-normal-D1UEuuI2.woff2            85.16 kB
+dist/assets/index-C4iLR9d9.css                                    22.50 kB │ gzip:  5.34 kB
+dist/assets/index-DQbK52SO.js                                    321.94 kB │ gzip: 99.14 kB
+✓ built in 7.34s
+
+> stockflow@0.1.0 test:browser
+> playwright test
+
+[WebServer] (node:5844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 14 tests using 1 worker
+
+(node:12128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/14] e2e\dashboard.spec.ts:3:1 › manager dashboard and empty period
+[2/14] e2e\partners.spec.ts:3:1 › manager saves credit and two addresses and cashier sees no limit
+[3/14] e2e\pos.spec.ts:3:1 › keyboard cart, shortage and lost response replay
+[4/14] e2e\products.spec.ts:10:1 › catalogue pricing, cashier privacy and archive
+[5/14] e2e\purchasing.spec.ts:3:1 › order approval, partial receipts and ledger history
+[6/14] e2e\shell.spec.ts:20:5 › demo API › owner landing, deep links and logout
+[7/14] e2e\shell.spec.ts:20:5 › demo API › lead landing, deep links and logout
+[8/14] e2e\shell.spec.ts:20:5 › demo API › till-a landing, deep links and logout
+[9/14] e2e\shell.spec.ts:20:5 › demo API › rider-a landing, deep links and logout
+[10/14] e2e\shell.spec.ts:35:3 › demo API › rejects incorrect password without losing login
+[11/14] e2e\shell.spec.ts:45:3 › shell at 360
+[12/14] e2e\shell.spec.ts:45:3 › shell at 768
+[13/14] e2e\shell.spec.ts:45:3 › shell at 1280
+[14/14] e2e\shell.spec.ts:45:3 › shell at 1440
+  14 passed (46.2s)
