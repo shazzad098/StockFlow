@@ -41,3 +41,15 @@ $env:STOCKFLOW_TEST_PG_BIN = (Resolve-Path .tools/node_modules/@embedded-postgre
 Set-Location backend
 .\mvnw.cmd verify
 ```
+
+## HTTP examples
+
+With Spring running locally, inspect the schema with `curl.exe -fsS http://127.0.0.1:8080/api/v1/openapi`. Example token request in PowerShell:
+
+```powershell
+$base = 'http://127.0.0.1:8080/api/v1'
+$token = Invoke-RestMethod "$base/csrf" -SessionVariable browser
+$headers = @{ 'X-CSRF-TOKEN' = $token.token }
+```
+
+Reuse the web session for writes. Refresh the token after authentication. Avoid sharing the token, session cookie or password. Pagination is zero-based and limited to 100 entries per request. Supply X-Request-Id for a support reference or read the generated ID from the response.

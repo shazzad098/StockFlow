@@ -18,7 +18,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-04 · P0 · Prepare PostgreSQL**  
   Depends on SF-02. Add infra/compose.yaml, isolated test profile and Testcontainers. Verify two independent connections.
 
-- [ ] **SF-05 · P0 · HTTP conventions**  
+- [x] **SF-05 · P0 · HTTP conventions**  
   Depends on SF-02, SF-03. Implement error DTOs, validation, pagination, correlation IDs and OpenAPI. Test malformed requests.
 
 ## Week 2 • Access control
@@ -212,3 +212,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | 4d55d75 | SF-02 / backend/mvnw.cmd verify in backend | Windows JDK 21.0.13.1 / Maven 3.9.11 | Unit and web context start | 1 unit + 1 IT passed, DB excluded | Pass | docs/evidence/SF-02.md |
 | 794203d | SF-03 / frontend npm run lint, typecheck, test:ci, build, test:browser | Windows Node 26.8.2 Chrome | Responsive shell and scripts | 1 unit + 4 Chrome checks passed, build clean | Pass | docs/evidence/SF-03.txt |
 | 1f97159 | SF-04 / backend mvnw.cmd verify -Dit.test=ConnectionsIT | JDK 21 Windows PG 17.12 native | Two simultaneous sessions | Distinct PIDs and transaction IDs. Docker path untested | Pass | docs/evidence/SF-04.txt |
+| 8376578 | SF-05 / backend mvnw.cmd verify -Dit.test=HttpIT | JDK 21 Windows | Validate wire DTOs, 400/422 and OpenAPI | 3 HTTP tests, frontend lint, typecheck and 3 tests passed | Pass | docs/evidence/SF-05.txt |
