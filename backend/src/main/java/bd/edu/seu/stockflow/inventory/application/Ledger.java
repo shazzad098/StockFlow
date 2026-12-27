@@ -71,6 +71,16 @@ public class Ledger {
                 "RECEIPT","RECEIPT_ITEM",receiptItem,actor);
     }
 
+    public void sell(Locked locked,int quantity,long saleItem,long actor) {
+        var row=row(locked);
+        if(db.queryForList("""
+            select 1 from sale_items l join sales s on s.id=l.sale_id
+            where l.id=? and l.variant_id=? and s.warehouse_id=? and l.qty=? and s.cashier_id=?
+            """,saleItem,row.key().variantId(),row.key().warehouseId(),quantity,actor).isEmpty())throw Rejection.invalid();
+        row.deduct(quantity,clock.instant());
+        append(row,-quantity,row.cost(),"SALE","SALE_ITEM",saleItem,actor);
+    }
+
     private void append(Balance row,int delta,BigDecimal unitCost,String reason,String type,long source,long actor) {
         em.flush();
         db.update("""
