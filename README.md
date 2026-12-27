@@ -53,3 +53,15 @@ $headers = @{ 'X-CSRF-TOKEN' = $token.token }
 ```
 
 Reuse the web session for writes. Refresh the token after authentication. Avoid sharing the token, session cookie or password. Pagination is zero-based and limited to 100 entries per request. Supply X-Request-Id for a support reference or read the generated ID from the response.
+
+## Database changes
+
+V001 creates roles, staff membership, access history, reset token storage, shop settings and warehouses. Flyway seeds four roles, MAIN and an initial zero VAT rate for the classroom shop. Staff credentials are never seeded by migrations. Login IDs use lowercase ASCII with surrounding spaces removed. Display names preserve Unicode.
+
+To check the initial schema independently, run the following after configuring test PostgreSQL.
+
+```powershell
+.\mvnw.cmd verify '-Dit.test=IdentityMigrationIT'
+```
+
+The test validates Flyway checksums, checks all four codes and the MAIN default, then attempts a second default, a duplicate normalized login and invalid unnormalized logins. Each rejected insert is a separate transaction.
