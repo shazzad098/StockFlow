@@ -19,7 +19,6 @@ export function SignIn({onLogin}:Props){
       await onLogin(String(fields.get('login')),String(fields.get('password')))
     }catch{
       report('Sign-in failed. Check your details and try again.')
-      form.querySelector('input[name=password]')!.setAttribute('type','password')
       show(false)
       const password=form.elements.namedItem('password') as HTMLInputElement
       password.value=''

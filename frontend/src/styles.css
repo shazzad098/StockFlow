@@ -29,3 +29,4 @@
   table { @apply w-full text-left text-sm leading-5; }
   td,th { @apply border-b border-line px-4 py-3; }
 }
+@layer components { .panel { @apply rounded-lg border border-line bg-white p-4 md:p-6; } label > :is(input, select) { margin-top: 0.5rem; } }
