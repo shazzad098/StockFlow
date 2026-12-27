@@ -20,6 +20,46 @@ public abstract class PostgresITSupport {
 
     private interface Restart { void run() throws Exception; }
     private static Restart restart;
+    private static Path cluster;
+    private static Path nativeCtl;
+    private static int testPort;
+
+    protected interface RestoreCheck {
+        void verify(String url,String user,String password) throws Exception;
+    }
+
+    private static void copyCluster(Path from,Path to) throws Exception {
+        try(var paths=Files.walk(from)){
+            for(Path source:paths.toList()){
+                if(Files.isSymbolicLink(source))throw new IOException("Fixture must not contain external tablespaces");
+                Files.copy(source,to.resolve(from.relativize(source)));
+            }
+        }
+    }
+
+    private static void startCopy(Path directory,int port) throws Exception {
+        run(nativeCtl,cluster,"start","-w","-D",directory.toString(),"-l",cluster.resolve("server.log").toString(),
+                "-o","-p "+port+" -h 127.0.0.1");
+    }
+
+    protected static void restoreIsolatedCluster(RestoreCheck check) throws Exception {
+        if(cluster==null)throw new IllegalStateException("Native PostgreSQL fixture required");
+        Path data=cluster.resolve("data");
+        Path backup=cluster.resolve("backup");
+        Path restored=cluster.resolve("restored");
+        run(nativeCtl,cluster,"stop","-m","fast","-w","-D",data.toString());
+        try{
+            if(Files.exists(data.resolve("postmaster.pid")))throw new IOException("Fixture still running");
+            copyCluster(data,backup);
+        }finally{startCopy(data,testPort);}
+        copyCluster(backup,restored);
+        int port;
+        try(var socket=new ServerSocket(0)){port=socket.getLocalPort();}
+        startCopy(restored,port);
+        try{
+            check.verify("jdbc:postgresql://127.0.0.1:"+port+"/stockflow_test",DB.user(),DB.password());
+        }finally{run(nativeCtl,cluster,"stop","-m","fast","-w","-D",restored.toString());}
+    }
     protected static void restartIsolatedCluster() throws Exception {restart.run();}
     private static final Database DB = createDatabase();
 
@@ -72,7 +112,7 @@ public abstract class PostgresITSupport {
         try (var socket = new ServerSocket(0)) {
             port = socket.getLocalPort();
         }
-        var ctl = bin.resolve("pg_ctl");
+        var ctl = bin.resolve("pg_ctl"); cluster=root; nativeCtl=ctl; testPort=port;
         run(ctl, root, "start", "-w", "-D", data.toString(), "-l", root.resolve("server.log").toString(),
                 "-o", "-p " + port + " -h 127.0.0.1");
         restart=()->run(ctl,root,"restart","-m","fast","-w","-D",data.toString(),"-l",root.resolve("server.log").toString());
@@ -105,3 +145,4 @@ public abstract class PostgresITSupport {
         if (process.exitValue() != 0) throw new IOException("PostgreSQL failed. See " + log);
     }
 }
+
