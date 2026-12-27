@@ -65,7 +65,7 @@ Read [repository rules](AGENTS.md), [screen behavior](DESIGN.md), [architecture]
 - [x] **SF-17 · P0 · Pricing service**  
   Depends on SF-11, SF-15. Test discounts, VAT, credit, rounding residuals and BDT 983 total. Reject invalid quantities.
 
-- [ ] **SF-18 · P0 · Atomic checkout**  
+- [x] **SF-18 · P0 · Atomic checkout**  
   Depends on SF-12, SF-15, SF-17. Persist sale, lines, invoice, payments, ledger and event together. Force failure after invoice insertion.
 
 - [ ] **SF-19 · P0 · Concurrency suite**  
@@ -225,3 +225,4 @@ For mixed-priority tests report each assertion independently. Passing the dispat
 | f746e25 | SF-15 / backend mvnw.cmd verify -Dit.test=IntentsIT | JDK 21 Windows PG 17.12 native | Sequential migrations, key, rollback, replay and invoice constraints | 2 integration tests passed, all 5 migrations validated | Pass | docs/evidence/SF-15.txt |
 | f6a44ae / fd50c40 | SF-16 / backend mvnw.cmd verify -Dit.test=ReceivingIT | JDK 21 Windows PG 17.12 native | 6 + replay + reject 5 + 4, cost and ledger | ReceivingIT passed. Initial browser selector timeout, all 12 passed after fix | Pass | docs/evidence/SF-16.txt |
 | 7ee1098 | SF-17 / backend mvnw.cmd test | JDK 21 Windows | 983 total, 383 due, rounding and credit | 3 pricing tests + clock test passed | Pass | docs/evidence/SF-17.txt |
+| d38fc6c | SF-18 / backend mvnw.cmd verify -Dit.test=CheckoutIT | JDK 21 Windows PG 17.12 native | Injected failure after invoice, then same-key retry | 2 IT passed. No partial rows, stock intact, replay, actor and price checks passed | Pass | docs/evidence/SF-18.txt |

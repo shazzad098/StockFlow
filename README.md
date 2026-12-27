@@ -142,3 +142,4 @@ The classroom rate starts at zero. The pricing test uses 5 percent. VAT is calcu
 The documents do not specify a cashier discount ceiling. The current policy restricts nonzero manual discounts to managers and administrators. The BDT 983 example therefore uses a manager, a named buyer and an approved delivery. Sales without a named customer require full payment.
 
 Use `./mvnw test` in backend to check the BDT fixture, the exact credit boundary and a one-cent excess, overpayment, negative values, unsupported discounts, quantity overflow and deterministic allocation.
+See [checkout API examples](docs/checkout.md) for preview, confirmation, replay and the rollback test.
