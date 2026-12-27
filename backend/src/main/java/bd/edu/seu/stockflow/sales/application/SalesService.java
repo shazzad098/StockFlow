@@ -1,6 +1,7 @@
 package bd.edu.seu.stockflow.sales.application;
 
 import bd.edu.seu.stockflow.finance.application.Settlement;
+import bd.edu.seu.stockflow.dispatch.application.Destinations;
 import bd.edu.seu.stockflow.identity.domain.Actor;
 import bd.edu.seu.stockflow.inventory.application.Ledger;
 import bd.edu.seu.stockflow.inventory.domain.StockKey;
@@ -19,6 +20,7 @@ import org.springframework.transaction.annotation.*;
 
 @Service
 public class SalesService {
+    private final Destinations destinations;
     private final JdbcTemplate db;
     private final Ledger ledger;
     private final Intents intents;
@@ -29,9 +31,9 @@ public class SalesService {
     private final ApplicationEventPublisher publisher;
 
     public SalesService(JdbcTemplate db,Ledger ledger,Intents intents,Settlement settlement,Events events,
-                        Quotes quotes,Clock clock,ApplicationEventPublisher publisher) {
+                        Quotes quotes,Clock clock,ApplicationEventPublisher publisher,Destinations destinations) {
         this.db=db;this.ledger=ledger;this.intents=intents;this.settlement=settlement;
-        this.events=events;this.quotes=quotes;this.clock=clock;this.publisher=publisher;
+        this.events=events;this.quotes=quotes;this.clock=clock;this.publisher=publisher;this.destinations=destinations;
     }
 
     public record Posted(long id,long invoiceId,String invoiceNumber,String subtotal,String discount,
@@ -45,7 +47,6 @@ public class SalesService {
     public Intents.Result<Posted> checkout(Actor actor,UUID key,Cart body) {
         if(!actor.sells())throw Rejection.forbidden();
         var cart=Pricing.normalize(body);
-        if(cart.deliveryQuoteId()!=null)throw new Rejection(422,"QUOTE_EXPIRED","Delivery checkout is not enabled.");
         long warehouse=ledger.warehouse(cart.warehouseId());
         return intents.execute(actor.id(),"CHECKOUT",key,cart,Posted.class,201,Posted::id,id->{
             if(db.queryForList("select id from sales where id=? and (cashier_id=? or ?)",id,actor.id(),actor.manages()).isEmpty())
@@ -94,9 +95,10 @@ public class SalesService {
             insert into invoices(sale_id,number,issued_at,snapshot_json) values(?,?,?,?::jsonb) returning id
             """,Long.class,sale,number,Timestamp.from(now),intents.json(snapshot));
         publisher.publishEvent(new InvoiceInserted(invoice));
+        Long delivery=destinations.create(actor.id(),sale,cart.deliveryQuoteId());
         events.audit(actor.id(),"CHECKOUT","SALE",sale);
         events.queue("INVOICE_PDF",invoice);
         return new Posted(sale,invoice,number,q.subtotal(),q.discount(),q.vat(),q.deliveryFee(),q.total(),
-                q.paid(),q.due(),null,"PENDING",balances);
+                q.paid(),q.due(),delivery,"PENDING",balances);
     }
 }
